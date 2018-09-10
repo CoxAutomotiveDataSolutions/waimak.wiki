@@ -14,9 +14,11 @@ A common concept in Waimak is to have labels form part of the underlying path wh
 table1: /tables/table1
 table2: /tables/table2
 ```
-Using this approach allows for multiple labels to be read or written using a single actions, requiring only a common base path and list of labels to operate on.
+Using this approach allows for multiple labels to be read or written using a single actions requiring only a common base path and list of labels to operate on.
 
-You can override this behaviour when opening labels
+You can override this behaviour when opening labels by using the `openFileCSV` and `openFileParquet` actions to open direct paths.
+
+You can control the name of the output labels using in the paths when writing labels by using the `alias` action.
 
 ## Immutable Labels
 The data underneath each label is designed to be immutable (should not change), and each transformation on the data should produce a new label. Whilst it is technically possible to transform an existing label without producing a new label [using Interceptors](#interceptors), their use should be restricted to debugging and specific use-cases. There is no performance penalty for defining multiple intermediary labels instead of a single label.
