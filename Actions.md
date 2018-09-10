@@ -96,6 +96,12 @@ flow.openFileCSV("/files/*.csv", "allfiles",  Map("header" -> "true", "inferSche
                 options: Map[String, String] = Map("header" -> "true", "inferSchema" -> "true"))
                (labels: String*): SparkDataFlow
 ```
+This action takes an optional [snapshot folder](#Snapshotting) and [label output prefix](#Label-Output-Prefix).
+
+For example, to open two folders of CSV files `/files/table1/` and `/files/table2/` sharing the same base path `/files` as different labels you would use the following action invocation:
+```scala
+flow.openCSV("/files")("table1", "table2")
+```
 
 ### Opening Parquets
 
