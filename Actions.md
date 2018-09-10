@@ -173,12 +173,14 @@ flow.openTable("test_data")("table1", "table2")
 ```
 
 ### Generic Open Actions
+There are two similar generic open actions, that allow you to open Datasets in non-standard ways.
 
+**Opening a Label using the SparkFlowContext**:
 ```scala
     /**
       * A generic action to open a dataset with a given label by providing a function that maps from
       * a [[SparkFlowContext]] object to a Dataset.
-      * In most cases the user should use a more specialised open fucntion
+      * In most cases the user should use a more specialised open function
       *
       * @param label Label of the resulting dataset
       * @param open  Function that maps from a [[SparkFlowContext]] object to a Dataset.
@@ -186,12 +188,25 @@ flow.openTable("test_data")("table1", "table2")
       */
     def open(label: String, open: SparkFlowContext => Dataset[_]): SparkDataFlow
 ```
+The `SparkFlowContext` is a simple class that provides both a `SparkSession` and a `FileSystem` object. Hence, this action lets you open a Dataset with a given label by providing any function that can take a `SparkSession` and produce a Dataset. With this you should be able to use any standard Spark or external Spark read functions to produce a Dataset.
 
+For example, to open a list of Integers as a Dataset you could use the following action invocation:
+```scala
+      def listToDS(input: List[Int]): SparkFlowContext => Dataset[_] = {
+        ctx =>
+          import ctx.spark.implicits._
+          input.toDF("col1")
+      }
+
+      emptyFlow.open("d", listToDS(List(1, 2, 3)))
+```
+
+**Opening a Label using a DataFrameReader**
 ```scala
     /**
       * A generic action to open a dataset with a given label by providing a function that maps from
       * a DataFrameReader object to a Dataset.
-      * In most cases the user should use a more specialised open fucntion
+      * In most cases the user should use a more specialised open function
       *
       * @param label Label of the resulting dataset
       * @param open  Function that maps from a DataFrameReader object to a Dataset.
@@ -199,7 +214,13 @@ flow.openTable("test_data")("table1", "table2")
       */
     def open(label: String, open: DataFrameReader => Dataset[_], options: Map[String, String]): SparkDataFlow
 ```
+A slightly less generic but neater option would be to use the above action creates a `DataFrameReader` object with pre-applied options from which you can open a Dataset.
 
+For example, this action can be used to open `json` files using the Spark API:
+```scala
+      val jsonReader: DataFrameReader => Dataset[_] = _.json("/input/file.json")
+      emptyFlow.open("d", jsonReader, Map.empty)
+```
 ## Transform
 
 ## Interceptors
