@@ -56,7 +56,7 @@ There are two actions for opening CSVs. In both cases you can path an optional o
 
 **Opening a single label from a direct path or glob:**
  ```scala
-/**
+     /**
       * Open a CSV file based on a complete path
       *
       * @param path    Complete path of the CSV file(s) (can include glob)
@@ -105,8 +105,9 @@ flow.openCSV("/files")("table1", "table2")
 
 ### Opening Parquets
 The actions for opening Parquet files are very similar to those of opening CSVs, hence there are also two actions for opening Parquet files. Again, in both cases you can path an optional options `Map` to pass custom reader options to Spark (see [DataFrameReader](https://spark.apache.org/docs/2.2.0/api/java/org/apache/spark/sql/DataFrameReader.html#parquet-scala.collection.Seq-)).
-```
+
 **Opening a single label from a direct path or glob:**
+```scala
     /**
       * Open a Parquet path based on a complete path
       *
@@ -171,7 +172,33 @@ For example, to open tables `table1` and `table2` in database `test_data` you wo
 flow.openTable("test_data")("table1", "table2")
 ```
 
-### Generic open actions
+### Generic Open Actions
+
+```scala
+    /**
+      * A generic action to open a dataset with a given label by providing a function that maps from
+      * a [[SparkFlowContext]] object to a Dataset.
+      * In most cases the user should use a more specialised open fucntion
+      *
+      * @param label Label of the resulting dataset
+      * @param open  Function that maps from a [[SparkFlowContext]] object to a Dataset.
+      * @return
+      */
+    def open(label: String, open: SparkFlowContext => Dataset[_]): SparkDataFlow
+```
+
+```scala
+    /**
+      * A generic action to open a dataset with a given label by providing a function that maps from
+      * a DataFrameReader object to a Dataset.
+      * In most cases the user should use a more specialised open fucntion
+      *
+      * @param label Label of the resulting dataset
+      * @param open  Function that maps from a DataFrameReader object to a Dataset.
+      * @return
+      */
+    def open(label: String, open: DataFrameReader => Dataset[_], options: Map[String, String]): SparkDataFlow
+```
 
 ## Transform
 
