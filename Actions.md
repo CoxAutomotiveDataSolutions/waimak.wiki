@@ -40,7 +40,7 @@ This sections details and shows examples of most of the preexisting actions with
 ## Opening Labels
 The actions in this section deal with opening Datasets on a flow. They take no input labels and produce output labels.
 ### Opening CSVs
-There are two actions for opening CSVs. In both cases you can path an optional options `Map` that are passed to Spark (see [DataFrameReader](https://spark.apache.org/docs/2.2.0/api/java/org/apache/spark/sql/DataFrameReader.html#csv-scala.collection.Seq-).
+There are two actions for opening CSVs. In both cases you can path an optional options `Map` to pass custom reader options to Spark (see [DataFrameReader](https://spark.apache.org/docs/2.2.0/api/java/org/apache/spark/sql/DataFrameReader.html#csv-scala.collection.Seq-)).
 
 **Opening a single label from a direct path or glob:**
  ```scala
@@ -66,8 +66,8 @@ And you would open all CSVs in folder `/files` as label `allfiles` but with a cu
 flow.openFileCSV("/files/*.csv", "allfiles",  Map("header" -> "true", "inferSchema" -> "true", "sep" -> "|"))
 ```
 
-* dsfasdf  
- dsfaf
+**Opening multiple CSVs as multiple labels using [Labels as Paths](#labels-as-path):**
+
 ### Opening Parquets
 
 ### Opening Hive/Impala Tables
