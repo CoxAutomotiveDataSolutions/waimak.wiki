@@ -8,7 +8,7 @@ import com.coxautodata.waimak.dataflow.spark.SparkActions._
 # Action Concepts
 The definitions of the actions are straightforward, however there are a couple of concepts to be aware of when using them:
 
-## Labels as Path
+## Labels as Paths
 A common concept in Waimak is to have labels form part of the underlying path when written to storage. For example, given tables `table1` and `table2` and base path of `/tables` it is advisable to write the data for the two tables out in the following structure:
 ```plaintext
 table1: /tables/table1
@@ -33,6 +33,18 @@ For example, given a table `table1`, every time we write out the label we would 
 ```
 
 Using this technique we can update the data for a given label whilst leaving the option for rollback or exploring historic snapshots available. Snapshotting is supported by [Opening Labels](#opening-labels), [Writing Labels](#writing-labels) and [Staging and Committing Labels](#staging-and-committing-labels).
+
+## Label Output Prefix
+As described above, labels of Datasets often form part of the path of the underlying data. Sometimes this can become an issue specifically when opening labels that have the same label but are stored in different data locations. For example, opening the following labels maybe cause issues due to duplicate labels depending on which open actions are used:
+```plaintext
+table1: /old_tables/table1
+table1: /new_tables/table1
+```
+The `table1` label will conflict in this case even though they reference different data locations.
+
+To solve this problem actions where labels conflicts could be possible also ask for an optional `outputPrefix`. This will put a prefix on all labels opened using this action, i.e. an output prefix of `old` and a label of `table1` will produce a label of `old_table1`.
+
+**Note:** An underscore is inserted between the output prefix and label.
 
 # Action Definitions
 This sections details and shows examples of most of the preexisting actions within Waimak. Advanced Actions can be found on the [Advanced Actions](Advanced-Actions) page.
@@ -67,6 +79,23 @@ flow.openFileCSV("/files/*.csv", "allfiles",  Map("header" -> "true", "inferSche
 ```
 
 **Opening multiple CSVs as multiple labels using [Labels as Paths](#labels-as-path):**
+```scala
+    /**
+      * Opens CSV folders as data sets.
+      *
+      * @param basePath       Base path of all the labels
+      * @param snapshotFolder Optional snapshot folder below table folder
+      * @param outputPrefix   Optional prefix to attach to the dataset label
+      * @param options        Options for the DataFrameReader
+      * @param labels         List of labels/folders to open
+      * @return
+      */
+    def openCSV(basePath: String, 
+                snapshotFolder: Option[String] = None,
+                outputPrefix: Option[String] = None, 
+                options: Map[String, String] = Map("header" -> "true", "inferSchema" -> "true"))
+               (labels: String*): SparkDataFlow
+```
 
 ### Opening Parquets
 
