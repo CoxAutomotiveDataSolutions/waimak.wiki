@@ -198,7 +198,7 @@ For example, to open a list of Integers as a Dataset you could use the following
           input.toDF("col1")
       }
 
-      emptyFlow.open("d", listToDS(List(1, 2, 3)))
+      emptyFlow.open("listdata", listToDS(List(1, 2, 3)))
 ```
 
 **Opening a Label using a DataFrameReader**
@@ -219,7 +219,7 @@ A slightly less generic but neater option would be to use the this action that c
 For example, this action can be used to open `json` files using the Spark API:
 ```scala
       val jsonReader: DataFrameReader => Dataset[_] = _.json("/input/file.json")
-      emptyFlow.open("d", jsonReader, Map.empty)
+      emptyFlow.open("jsondata", jsonReader, Map.empty)
 ```
 ## Transform
 
