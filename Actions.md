@@ -20,8 +20,11 @@ For example, given a table `table1`, every time we write out the label we would 
 /path/to/tables/table1/snapshot_key=2018_02_13_10_00_09
 ```
 
-Using this technique we can update the data for a given label whilst leaving the option for rollback or exploring historic snapshots available. Snapshotting is supported by [Opening Labels](#Opening Labels)
+Using this technique we can update the data for a given label whilst leaving the option for rollback or exploring historic snapshots available. Snapshotting is supported by [Opening Labels](#opening-labels), [Writing Labels](#writing-labels) and [Staging and Committing Labels](#staging-and-committing-labels).
+
 # Action Definitions
+
+
 ## Opening Labels
 The actions in this section deal with opening Datasets on a flow. They take no input labels and produce output labels.
 ### Opening CSVs
@@ -38,4 +41,4 @@ The actions in this section deal with opening Datasets on a flow. They take no i
 
 ## Writing Labels
 
-### Stage and Commit Labels
+### Staging and Committing Labels
