@@ -221,7 +221,8 @@ For example, this action can be used to open `json` files using the Spark API:
       val jsonReader: DataFrameReader => Dataset[_] = _.json("/input/file.json")
       emptyFlow.open("jsondata", jsonReader, Map.empty)
 ```
-## Transform
+## Transforming Labels
+Transformation actions take one or more input labels and produce a single output label.
 
 ## Interceptors
 
