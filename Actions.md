@@ -12,7 +12,15 @@ The definitions of the actions are straightforward, however there are a couple o
 The data underneath each label is designed to be immutable (should not change), and each transformation on the data should produce a new label. Whilst it is technically possible to transform an existing label without producing a new label [using Interceptors](#interceptors), their use should be restricted to debugging and specific use-cases. There is no performance penalty for defining multiple intermediary labels instead of a single label.
 
 ## Snapshotting
+The open and write actions use an optional concept of _snapshotting_, a simple folder structure concept used to update entire data-sets without losing previous data-set history.
 
+For example, given a table `table1`, every time we write out the label we would use an increasing timestamp for the snapshot folder:
+```plaintext
+/path/to/tables/table1/snapshot_key=2018_02_12_10_59_21
+/path/to/tables/table1/snapshot_key=2018_02_13_10_00_09
+```
+
+Using this technique we can update the data for a given label whilst leaving the option for rollback or exploring historic snapshots available. Snapshotting is supported by [Opening Labels](#Opening Labels)
 # Action Definitions
 ## Opening Labels
 The actions in this section deal with opening Datasets on a flow. They take no input labels and produce output labels.
@@ -28,6 +36,6 @@ The actions in this section deal with opening Datasets on a flow. They take no i
 
 ## Interceptors
 
-## Write
+## Writing Labels
 
-### Stage and commit actions
+### Stage and Commit Labels
