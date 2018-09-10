@@ -6,8 +6,10 @@ import com.coxautodata.waimak.dataflow.spark.SparkActions._
 ```
 
 # Action Concepts
-
+The definitions of the actions are straightforward, however there are a couple of concepts to be aware of when using them:
+ 
 ## Immutable Labels
+The data underneath each label is designed to be immutable (should not change), and each transformation on the data should produce a new label. Whilst it is technically possible to transform an existing label [using Interceptors](#interceptors), their use should be restricted to debugging and specific circumstances. There is usually no performance penalty for defining multiple intermediary labels instead of a single label.
 
 ## Snapshotting
 
