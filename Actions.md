@@ -104,7 +104,53 @@ flow.openCSV("/files")("table1", "table2")
 ```
 
 ### Opening Parquets
+The actions for opening Parquet files are very similar to those of opening CSVs, hence there are also two actions for opening Parquet files. Again, in both cases you can path an optional options `Map` to pass custom reader options to Spark (see [DataFrameReader](https://spark.apache.org/docs/2.2.0/api/java/org/apache/spark/sql/DataFrameReader.html#parquet-scala.collection.Seq-)).
 
+**Opening a single label from a direct path or glob:**
+    /**
+      * Open a Parquet path based on a complete path
+      *
+      * @param path    Complete path of the parquet file(s) (can include glob)
+      * @param label   Label to attach to the dataset
+      * @param options Options for the DataFrameReader
+      * @return
+      */
+    def openFileParquet(path: String, label: String, options: Map[String, String] = Map()): SparkDataFlow
+```
+For example, you would open a single Parquet file with path `/files/1.parquet` as label `table1` using the flowing action invocation:
+```scala
+flow.openFileParquet("/files/1.parquet", "table1")
+```
+
+And you would open all Parquets in folder `/files` as label `allfiles` and enabling schema merging by using the following action invocation:
+```scala
+flow.openFileParquet("/files/*.parquet", "allfiles",  Map("mergeSchema" -> "true"))
+```
+
+**Opening multiple Parquets as multiple labels using [Labels as Paths](#labels-as-path):**
+```scala
+    /**
+      * Opens parquet based folders using open(). See parent function for complete description.
+      *
+      * @param basePath       Base path of all the labels
+      * @param snapshotFolder Optional snapshot folder below table folder
+      * @param outputPrefix   Optional prefix to attach to the dataset label
+      * @param options        Options for the DataFrameReader
+      * @param labels         List of labels/folders to open
+      * @return
+      */
+    def openParquet(basePath: String, 
+                    snapshotFolder: Option[String] = None, 
+                    outputPrefix: Option[String] = None, 
+                    options: Map[String, String] = Map())
+                   (labels: String*): SparkDataFlow
+```
+This action takes an optional [snapshot folder](#Snapshotting) and [label output prefix](#Label-Output-Prefix).
+
+For example, to open two folders of Parquet files `/files/table1/` and `/files/table2/` sharing the same base path `/files` as different labels you would use the following action invocation:
+```scala
+flow.openParquet("/files")("table1", "table2")
+```
 ### Opening Hive/Impala Tables
 
 ### Generic open actions
