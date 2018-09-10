@@ -23,7 +23,7 @@ For example, given a table `table1`, every time we write out the label we would 
 Using this technique we can update the data for a given label whilst leaving the option for rollback or exploring historic snapshots available. Snapshotting is supported by [Opening Labels](#opening-labels), [Writing Labels](#writing-labels) and [Staging and Committing Labels](#staging-and-committing-labels).
 
 # Action Definitions
-
+This sections details and shows examples of most of the preexisting actions within Waimak. Advanced Actions can be found on the [Advanced Actions](Advanced-Actions) page.
 
 ## Opening Labels
 The actions in this section deal with opening Datasets on a flow. They take no input labels and produce output labels.
