@@ -214,7 +214,7 @@ For example, to open a list of Integers as a Dataset you could use the following
       */
     def open(label: String, open: DataFrameReader => Dataset[_], options: Map[String, String]): SparkDataFlow
 ```
-A slightly less generic but neater option would be to use the above action creates a `DataFrameReader` object with pre-applied options from which you can open a Dataset.
+A slightly less generic but neater option would be to use the this action that creates a `DataFrameReader` object with pre-applied options from which you can open a Dataset.
 
 For example, this action can be used to open `json` files using the Spark API:
 ```scala
