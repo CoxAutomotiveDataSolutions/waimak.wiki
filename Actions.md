@@ -152,6 +152,24 @@ For example, to open two folders of Parquet files `/files/table1/` and `/files/t
 flow.openParquet("/files")("table1", "table2")
 ```
 ### Opening Hive/Impala Tables
+You can open a list of tables from a database in a Hive Metastore using the following action:
+```scala
+    /**
+      * Opens multiple Hive/Impala tables. Table names become waimak lables, which can be prefixed.
+      *
+      * @param dbName       - name of the database that contains the table
+      * @param outputPrefix - optional prefix for the waimak label
+      * @param tables       - list of table names in Hive/Impala that will also become waimak labels
+      * @return
+      */
+    def openTable(dbName: String, outputPrefix: Option[String] = None)(tables: String*): SparkDataFlow
+```
+The action takes a database name and an optional [label output prefix](#Label-Output-Prefix). **Note:** Hive support must be enabled on the `SparkSession` for this action to work.
+
+For example, to open tables `table1` and `table2` in database `test_data` you would use the following action invocation:
+```scala
+flow.openTable("test_data")("table1", "table2")
+```
 
 ### Generic open actions
 
