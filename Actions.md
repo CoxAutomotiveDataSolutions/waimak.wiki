@@ -40,7 +40,34 @@ This sections details and shows examples of most of the preexisting actions with
 ## Opening Labels
 The actions in this section deal with opening Datasets on a flow. They take no input labels and produce output labels.
 ### Opening CSVs
+There are two actions for opening CSVs. In both cases you can path an optional options `Map` that are passed to Spark (see [DataFrameReader](https://spark.apache.org/docs/2.2.0/api/java/org/apache/spark/sql/DataFrameReader.html#csv-scala.collection.Seq-).
 
+**Opening a single label from a direct path or glob:**
+ ```scala
+/**
+      * Open a CSV file based on a complete path
+      *
+      * @param path    Complete path of the CSV file(s) (can include glob)
+      * @param label   Label to attach to the dataset
+      * @param options Options for the DataFrameReader
+      * @return
+      */
+    def openFileCSV(path: String,
+                    label: String, 
+                    options: Map[String, String] = Map("header" -> "true", "inferSchema" -> "true")): SparkDataFlow
+```
+For example, you would open a single CSV file with path `/files/1.csv` as label `table1` using the flowing action invocation:
+```scala
+flow.openFileCSV("/files/1.csv", "table1")
+```
+
+And you would open all CSVs in folder `/files` as label `allfiles` but with a custom separator `|` by using the following action invocation:
+```scala
+flow.openFileCSV("/files/*.csv", "allfiles",  Map("header" -> "true", "inferSchema" -> "true", "sep" -> "|"))
+```
+
+* dsfasdf  
+ dsfaf
 ### Opening Parquets
 
 ### Opening Hive/Impala Tables
