@@ -246,13 +246,34 @@ The most common and useful transformation actions are the generic transformation
 ```
 **Note:** Even though are only two transform actions listed here there are twelve transform actions available, taking from one input label to twelve input labels with each producing a single output label.
 
-The transform actions take the series of labels, an output label and a function with the same number of arguments as input labels. The ordering of the input labels in the action will be the same as the underlying Dataset objects in the transforming function `f`.
+The transform actions take the series of input labels, an output label and a function with the same number of arguments as input labels. The ordering of the input labels in the action will be the same as the underlying Dataset objects in the transforming function `f`.
 
 For example, to join two tables `table1` and `table2` on column `column1` and produce a joined table `joinedtable` you would do the following:
 ```scala
 flow.transform("table1", "table2")("joinedtable"){
   (table1, table2) => table1.join(table2, "column1")
 }
+```
+
+### Spark SQL Action
+You can use the `sql` action to execute [Spark SQL](https://spark.apache.org/docs/2.2.0/sql-programming-guide.html#running-sql-queries-programmatically) against any number of input labels to produce an output label:
+```scala
+    /**
+      * Executes Spark sql. All input labels are automatically registered as sql tables.
+      *
+      * @param inputs      - required input labels
+      * @param sqlQuery    - sql code that uses labels as table names
+      * @param outputLabel - label of the output transformation
+      * @param dropColumns - optional list of columns to drop after transformation
+      * @return
+      */
+    def sql(input: String, inputs: String*)(outputLabel: String, sqlQuery: String, dropColumns: String*): SparkDataFlow
+```
+The `sql` action takes any number of input labels, an output label, an SQL query to execute and an optional list of columns to drop from the final output Dataset. The input labels will become the table names in the SQL query.
+
+For example, to join two tables `table1` and `table2` on column `column1` and produce a joined table `joinedtable` you would do the following:
+```scala
+flow.sql("table1", "table2")("joinedtable", "SELECT * FROM table1 t1 INNER JOIN table2 t2 ON t1.column1 = t2.column1")
 ```
 
 ## Interceptors
