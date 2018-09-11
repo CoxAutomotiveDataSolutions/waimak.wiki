@@ -244,7 +244,9 @@ The most common and useful transformation actions are the generic transformation
                  (output: String)
                  (f: (Dataset[_], Dataset[_], Dataset[_], Dataset[_], Dataset[_], Dataset[_], Dataset[_], Dataset[_], Dataset[_], Dataset[_], Dataset[_], Dataset[_]) => Dataset[_]): SparkDataFlow
 ```
-The transform actions take from one to twelve input labels, an output label and a function with the same number of arguments as input labels.
+**Note:** Even though are only two transform actions listed here there are twelve transform actions available, taking from one input label to twelve input labels with each producing a single output label.
+
+The transform actions take the series of labels, an output label and a function with the same number of arguments as input labels. The ordering of the input labels in the action will be the same as the underlying Dataset objects in the transforming function `f`.
 
 For example, to join two tables `table1` and `table2` on column `column1` and produce a joined table `joinedtable` you would do the following:
 ```scala
