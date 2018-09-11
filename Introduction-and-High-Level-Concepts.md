@@ -16,3 +16,5 @@ Some steps (like cleaning up the raw tables) can be performed independently of e
 This is not very easy to do! We could use a scheduling tool (such as Oozie) but tools like this have a major drawback; each bit of Spark logic is treated as a separate Spark application in YARN, and therefore needs its own Driver (which takes up one container in YARN). We can quickly end up in a situation where all of our containers are running Drivers and there aren't any left to actually do any work.
 
 Waimak is an alternative for parallelising your Spark data pipelines, and leverages Spark's ability to submit actions from multiple threads, while only using one Driver. 
+
+#### Waimak for quicker prototype-to-production
