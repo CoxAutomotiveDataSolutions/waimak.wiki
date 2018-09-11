@@ -5,6 +5,35 @@ All of the actions on this page will be present on a `SparkDataFlow` object afte
 import com.coxautodata.waimak.dataflow.spark.SparkActions._
 ```
 
+- [Action Concepts](#action-concepts)
+  * [Labels as Paths](#labels-as-paths)
+  * [Immutable Labels](#immutable-labels)
+  * [Snapshotting](#snapshotting)
+  * [Label Output Prefix](#label-output-prefix)
+- [Action Definitions](#action-definitions)
+  * [Opening Labels](#opening-labels)
+    + [Opening CSVs](#opening-csvs)
+    + [Opening Parquets](#opening-parquets)
+    + [Opening Hive/Impala Tables](#opening-hive-impala-tables)
+    + [Generic Open Actions](#generic-open-actions)
+  * [Transforming Labels](#transforming-labels)
+    + [Generic Transform Actions](#generic-transform-actions)
+    + [Spark SQL Action](#spark-sql-action)
+    + [Alias Label Action](#alias-label-action)
+    + [Partition Sort Action](#partition-sort-action)
+  * [Debugging Labels](#debugging-labels)
+    + [Show Action](#show-action)
+    + [Print Schema Action](#print-schema-action)
+    + [Debug as Table Action](#debug-as-table-action)
+  * [Intercepting Labels](#intercepting-labels)
+    + [In-place Transform Action](#in-place-transform-action)
+    + [Cache as Parquet Action](#cache-as-parquet-action)
+  * [Writing Labels](#writing-labels)
+    + [Writing CSVs](#writing-csvs)
+    + [Writing Parquet Files](#writing-parquet-files)
+    + [Generic Write Action](#generic-write-action)
+    + [Staging and Committing Labels](#staging-and-committing-labels)
+
 # Action Concepts
 The definitions of the actions are straightforward, however there are a couple of concepts to be aware of when using them:
 
