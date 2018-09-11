@@ -52,7 +52,7 @@ This sections details and shows examples of most of the preexisting actions with
 ## Opening Labels
 The actions in this section deal with opening Datasets on a flow. They take no input labels and produce output labels.
 ### Opening CSVs
-There are two actions for opening CSVs. In both cases you can path an optional options `Map` to pass custom reader options to Spark (see [DataFrameReader](https://spark.apache.org/docs/2.2.0/api/java/org/apache/spark/sql/DataFrameReader.html#csv-scala.collection.Seq-)).
+There are two actions for opening CSVs. In both cases you can provide an optional options `Map` to pass custom reader options to Spark (see [DataFrameReader](https://spark.apache.org/docs/2.2.0/api/java/org/apache/spark/sql/DataFrameReader.html#csv-scala.collection.Seq-)).
 
 **Opening a single label from a direct path or glob:**
  ```scala
@@ -104,7 +104,7 @@ flow.openCSV("/files")("table1", "table2")
 ```
 
 ### Opening Parquets
-The actions for opening Parquet files are very similar to those of opening CSVs, hence there are also two actions for opening Parquet files. Again, in both cases you can path an optional options `Map` to pass custom reader options to Spark (see [DataFrameReader](https://spark.apache.org/docs/2.2.0/api/java/org/apache/spark/sql/DataFrameReader.html#parquet-scala.collection.Seq-)).
+The actions for opening Parquet files are very similar to those of opening CSVs, hence there are also two actions for opening Parquet files. Again, in both cases you can provide an optional options `Map` to pass custom reader options to Spark (see [DataFrameReader](https://spark.apache.org/docs/2.2.0/api/java/org/apache/spark/sql/DataFrameReader.html#parquet-scala.collection.Seq-)).
 
 **Opening a single label from a direct path or glob:**
 ```scala
