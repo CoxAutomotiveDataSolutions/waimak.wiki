@@ -313,7 +313,7 @@ A convenience action to assist with reducing the number of small files written o
     def partitionSort(input: String, output: String)(partitionCol: String*)(sortCols: String*): SparkDataFlow
 ```
 ## Debugging Labels
-There are a set of actions that can be useful when debugging and inspecting labels during development and testing. The actions take an input label and do not produce an output label.
+There are a set of actions that can be useful when debugging and inspecting labels during development and testing. The actions take input labels and do not produce an output label.
 
 ### Show Action
 The show action takes a label and calls the Spark `show` function on the underlying Dataset. The first 10 lines of the Dataset will be printed to the console.
@@ -348,6 +348,31 @@ The usage of `printSchema` is also straightforward:
 ```scala
 flow.printSchema("table1")
 ```
+
+### Debug as Table Action
+The debug as table action registers all labels given in the action as Spark temporary views so they are available to query through Spark SQL after a flow has executed. This debug action is particularly useful in notebook applications like Zeppelin where Spark SQL queries are visualised.
+
+```scala
+    /**
+      * In Zeppelin it is easier to debug and visualise data as Spark SQL tables. This action does no data transformations,
+      * it only marks labels as SQL tables.
+      *
+      * @param labels - labels to mark.
+      * @return
+      */
+    def debugAsTable(labels: String*): SparkDataFlow
+```
+
+For example, labels `table1` and `table2` can be marked as debug as table:
+```scala
+flow.debugAsTable("table1", "table2")
+```
+
+They can then be queried on the SparkSession after the flow has executed:
+```scala
+spark.sql("select * from table1 limit 10")
+```
+
 ## Intercepting Labels
 
 ### Cache as Parquet Action
