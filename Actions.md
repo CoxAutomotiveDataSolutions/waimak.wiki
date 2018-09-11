@@ -5,6 +5,7 @@ All of the actions on this page will be present on a `SparkDataFlow` object afte
 import com.coxautodata.waimak.dataflow.spark.SparkActions._
 ```
 
+### Contents
 - [Action Concepts](#action-concepts)
   * [Labels as Paths](#labels-as-paths)
   * [Immutable Labels](#immutable-labels)
