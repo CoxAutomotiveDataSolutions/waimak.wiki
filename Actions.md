@@ -679,4 +679,4 @@ The action is also called in an identical way to the above `stageAndCommitParque
 
 The name of the label will become the name of the table created for that corresponding label, therefore use the [Alias Label Action](#alias-label-action) to control the final label name.
 
-**Note:** This action does not have an overwrite option as some databases do not handle shifting files well, therefore you should use the [snapshotting](#snapshotting) mechanism with an increasing timestamp value for the snapshot flag to allow for table updating.
+**Note:** This action does not have an overwrite option as some databases do not handle shifting files well, therefore you should use the [snapshotting](#snapshotting) mechanism with an increasing timestamp value for the snapshot flag to allow for table updating. You can find more information about updating Hadoop table data using this action in the [Hadoop Database Connectors](Hadoop-Database-Connectors) page.
