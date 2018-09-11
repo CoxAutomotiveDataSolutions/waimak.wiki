@@ -475,7 +475,7 @@ For example, to write the labels `table1` and `table2` into the path `/output/` 
 flow.writeCSV("/output")("table1", "table2)
 ```
 The resulting folder structure would look like:
-```scala
+```
 table1: /output/table1
 table2: /output/table2
 ```
@@ -496,15 +496,66 @@ table2: /output/table2
 ```
 The write partitioned CSV action requires a base path to write the label into, the label to write, a list of partition columns to partition the resulting CSV by and three optional parameters including a flag to force a repartition of the Dataset before it is written, a flag to overwrite existing label data and a Map of options to apply to the CSV writer.
 
-For example, to write the label `table1` as CSV partitioned by `column1` into the base path `/output/` you would use the following action invocation:
+For example, to write the label `table1` as a CSV partitioned by `column1` into the base path `/output/` you would use the following action invocation:
 ```scala
 flow.writePartitionedCSV("/output")("table1", "column1")
 ```
 The resulting folder structure would look like:
-```scala
+```
 table1: /output/table1/column1=.../
 ```
 
 ### Writing Parquet Files
+Like the write CSV actions, there are two actions for writing Parquet files: one for non-partitioned outputs and one for partitioned outputs:
+
+**Writing non-partitioned Parquet files:**
+```scala
+    /**
+      * Writes multiple datasets as parquet files into basePath. Names of the labels will become names of the folders
+      * under the basePath.
+      *
+      * @param basePath  - path in which folders will be created
+      * @param overwrite - if true than overwrite the existing data. By default it is false
+      * @param labels    - labels to write as parquets, labels will become folder names
+      * @return
+      */
+    def writeParquet(basePath: String, overwrite: Boolean = false)(labels: String*): SparkDataFlow
+```
+The write Parquet action required a base path for labels to be written in, a list of labels to write a Parquet and an optional flag to allow label outputs to be overwritten.
+
+For example, to write labels `table1` and `table2` into base path `/output/` you would use the following action invocation:
+```scala
+flow.writeParquet("/output")("table1", "table2")
+```
+The resulting folder structure would look like:
+```
+table1: /output/table1
+table2: /output/table2
+```
+
+**Writing partitioned Parquet files:**
+```scala
+    /**
+      * Writes out data set as parquet, can have partitioned columns.
+      *
+      * @param label            - label whose data set will be written out
+      * @param repartition      - repartition dataframe on partition columns
+      * @param basePath         - base path of the label, label will be added to it
+      * @param partitionColumns - optional list of partition columns, which will become partition folders
+      * @return
+      */
+    def writePartitionedParquet(basePath: String, repartition: Boolean = true)(label: String, partitionColumns: String*): SparkDataFlow
+```
+
+The write partitioned Parquet action takes a base path to write a label into, a label to write, a list of partitions to partition the output by and an optional flag to repartition the Dataset before it is written.
+
+For example, to write label `table1` partitioned by column `column1` into folder `/output/` you would use the following action invocation:
+```scala
+flow.writePartitionedParquet("/output")("table1", "column1")
+```
+The resulting folder structure would look like:
+```
+table1: /output/table1/column1=.../
+```
 
 ### Staging and Committing Labels
