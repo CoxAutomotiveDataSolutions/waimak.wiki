@@ -18,3 +18,4 @@ This is not very easy to do! We could use a scheduling tool (such as Oozie) but 
 Waimak is an alternative for parallelising your Spark data pipelines, and leverages Spark's ability to submit actions from multiple threads, while only using one Driver. 
 
 #### Waimak for quicker prototype-to-production
+COMING SOON
