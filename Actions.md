@@ -128,7 +128,7 @@ flow.openFileCSV("/files/*.csv", "allfiles",  Map("header" -> "true", "inferSche
                 options: Map[String, String] = Map("header" -> "true", "inferSchema" -> "true"))
                (labels: String*): SparkDataFlow
 ```
-This action takes an optional [snapshot folder](#Snapshotting) and [label output prefix](#Label-Output-Prefix).
+This action takes an optional [snapshot folder](#snapshotting) and [label output prefix](#label-output-prefix).
 
 For example, to open two folders of CSV files `/files/table1/` and `/files/table2/` sharing the same base path `/files` as different labels you would use the following action invocation:
 ```scala
@@ -178,7 +178,7 @@ flow.openFileParquet("/files/*.parquet", "allfiles",  Map("mergeSchema" -> "true
                     options: Map[String, String] = Map())
                    (labels: String*): SparkDataFlow
 ```
-This action takes an optional [snapshot folder](#Snapshotting) and [label output prefix](#Label-Output-Prefix).
+This action takes an optional [snapshot folder](#snapshotting) and [label output prefix](#label-output-prefix).
 
 For example, to open two folders of Parquet files `/files/table1/` and `/files/table2/` sharing the same base path `/files` as different labels you would use the following action invocation:
 ```scala
@@ -197,7 +197,7 @@ You can open a list of tables from a database in a Hive Metastore using the foll
       */
     def openTable(dbName: String, outputPrefix: Option[String] = None)(tables: String*): SparkDataFlow
 ```
-The action takes a database name and an optional [label output prefix](#Label-Output-Prefix). **Note:** Hive support must be enabled on the `SparkSession` for this action to work.
+The action takes a database name and an optional [label output prefix](#label-output-prefix). **Note:** Hive support must be enabled on the `SparkSession` for this action to work.
 
 For example, to open tables `table1` and `table2` in database `test_data` you would use the following action invocation:
 ```scala
