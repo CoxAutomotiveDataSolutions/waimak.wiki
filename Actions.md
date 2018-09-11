@@ -312,7 +312,26 @@ A convenience action to assist with reducing the number of small files written o
       */
     def partitionSort(input: String, output: String)(partitionCol: String*)(sortCols: String*): SparkDataFlow
 ```
-## Interceptors
+## Debugging Labels
+There are a set of actions that can be useful when debugging and inspecting labels during development and testing. The actions take an input label and do not produce an output label.
+
+### Show Action
+The show action takes a label and calls the Spark `show` function on the underlying Dataset. The first 10 lines of the Dataset will be printed to the console.
+```scala
+    /**
+      * Adds actions that prints to console first 10 lines of the input. Useful for debug and development purposes.
+      *
+      * @param label
+      * @return
+      */
+    def show(label: String): SparkDataFlow
+```
+
+## Intercepting Labels
+
+### Cache as Parquet Action
+
+### In-place Transform Action
 
 ## Writing Labels
 
