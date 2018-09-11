@@ -374,6 +374,13 @@ spark.sql("select * from table1 limit 10")
 ```
 
 ## Intercepting Labels
+Interceptor actions are a set of actions that mutably alter the state of a label without producing a new label. These actions go against the [Immutable Labels](#immutable-labels) concept and it is advised not to use these actions often to transform Datasets, but they are often useful in the following scenarios:
+* **Debugging and development:** It is often useful to intercept specific labels during development and debugging e.g. to do a limit to make record counts more manageable
+* **Performance Optimisation:** Interceptor actions can be used to inject specific performance optimisations on to certain labels e.g. 
+
+Can place at any point in the flow
+
+Transform before cache
 
 ### Cache as Parquet Action
 
