@@ -409,7 +409,44 @@ table1Dataset.select("column1").limit(10)
 ```
 
 ### Cache as Parquet Action
+The cache as Parquet actions are used to intercept a label and force it to be written to a temporary folder in Parquet (the temporary folder is specified when a new flow is created). The Parquet files are read back and the resulting Dataset is assigned to the intercepted label.
 
+These actions have two main purposes:
+* To simulate the behaviour of Spark's persist to disk. In some cases, in flows with large amounts of forking and column pruning Spark will attempt to cache a pruned version of the Dataset. If columns from the Dataset are needed further in the flow that were pruned from the cached Dataset the Dataset would need to be recomputed.
+* Used in the implementation of [Staging and Committing Labels](#staging-and-committing-labels). See that section for more details of this use.
+
+The main use-case of these actions is very specific, however if you are seeing the same Dataset computed multiple times on a flow and Spark persistence does not prevent the re-computation then these actions may benefit you.
+
+There are two cache as Parquet functions, one for Datasets and one for partitioned Datasets, and they are defined as:
+```scala
+    /**
+      * Creates a persistent snapshot into the staging folder of the spark data flow and substitutes the dataset
+      * behind the label with the one opened from the stored version.
+      *
+      * It will not trigger for labels whose datasets are empty.
+      *
+      * @param labels - list of labels to snapshot
+      * @return
+      */
+    def cacheAsParquet(labels: String*): SparkDataFlow
+
+    /**
+      * Creates a persistent snapshot into the staging folder of the spark data flow and substitutes the dataset
+      * behind the label with the one opened from the stored version.
+      *
+      * It will not trigger for labels whose datasets are empty.
+      *
+      * @param labels - list of labels to snapshot
+      * @return
+      */
+    def cacheAsPartitionedParquet(partitions: Seq[String], repartition: Boolean = true)(labels: String*): SparkDataFlow
+```
+
+For example, you can use the action to cache an existing label `prunedtable`:
+```scala
+flow.transform("table1")("prunedtable")(_.select("column1"))
+    .cacheAsParquet("prunedtable")
+```
 
 ## Writing Labels
 
