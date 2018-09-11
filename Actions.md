@@ -1,6 +1,6 @@
 Waimak comes with a large set of predefined actions to help build complex Spark flows. You should be able to define the majority of your flows using combinations of actions found below.
 
-You can find more complex and advance-use actions on the [Advanced Actions](Advanced Actions) page.
+You can find more complex and advance-use actions on the [Advanced Actions](Advanced-Actions) page.
 
 All of the actions on this page will be present on a `SparkDataFlow` object after using the following import:
 ```scala
