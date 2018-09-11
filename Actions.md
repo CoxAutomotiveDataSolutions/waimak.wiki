@@ -558,4 +558,7 @@ The resulting folder structure would look like:
 table1: /output/table1/column1=.../
 ```
 
+### Generic Write Action
+There is a generic write action 
+
 ### Staging and Committing Labels
