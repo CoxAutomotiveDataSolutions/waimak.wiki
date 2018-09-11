@@ -376,15 +376,40 @@ spark.sql("select * from table1 limit 10")
 ## Intercepting Labels
 Interceptor actions are a set of actions that mutably alter the state of a label without producing a new label. These actions go against the [Immutable Labels](#immutable-labels) concept and it is advised not to use these actions often to transform Datasets, but they are often useful in the following scenarios:
 * **Debugging and development:** It is often useful to intercept specific labels during development and debugging e.g. to do a limit to make record counts more manageable
-* **Performance Optimisation:** Interceptor actions can be used to inject specific performance optimisations on to certain labels e.g. 
+* **Performance Optimisation:** Interceptor actions can be used to inject specific performance optimisations for certain labels e.g. a repartition before writing out a Dataset or a persist on a commonly used label
 
-Can place at any point in the flow
+The interceptor actions can be added to the flow at any point in the flow and do not need to be next to or after the label the action intercepts. This allows you to keep your business logic specific flow code and optimisation code separate. 
 
-Transform before cache
+**Note:** Transform interceptors are always performed on a label before cache interceptors on the same label regardless of the order the actions were declared on the flow.
+
+### In-place Transform Action
+In-place transform interceptor actions are used to change the state of the Dataset for a given label by applying a Spark transformation. As mentioned above, it is not advisable to use these actions to do business logic transformation, but they can be useful for debugging, development and apply performance optimisations:
+
+```scala
+    /**
+      * Applies a transformation to the label's data set and replaces it.
+      *
+      * Multiple intercept actions can be chained. Like post -> post -> write.
+      *
+      * @param label
+      * @param post
+      * @return
+      */
+    def inPlaceTransform(label: String)(post: Dataset[_] => Dataset[_]): SparkDataFlow
+```
+
+For example, in the case of transforming label `table1` and then applying an in-place transformation to reduce the volume you would do:
+```scala
+flow.transform("table1")("prunedtable")(_.select("column1"))
+    .inPlaceTransform("prunedtable")(_.limit(10))
+```
+In this case, the resulting Dataset for label `prunedtable` would look like:
+```scala
+table1Dataset.select("column1").limit(10)
+```
 
 ### Cache as Parquet Action
 
-### In-place Transform Action
 
 ## Writing Labels
 
