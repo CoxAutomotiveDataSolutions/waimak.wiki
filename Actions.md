@@ -667,7 +667,7 @@ You can also stage and commit Parquet files to a storage path and additionally c
       * @param connection     Hadoop database connection object. Reuse same object instance for each call of this function
       *                       to allow reuse of the underlying connection
       * @param destBasePath   Base path
-      * @param labels         Labels of the dataframe to stage, resuflting in the tablename
+      * @param labels         Labels of the dataframe to stage, resulting in the tablename
       * @param snapshotFolder Optional snapshot name
       * @param partitions     Optionally partition the output
       * @param repartition    Optionally repartition by partition columns
@@ -676,3 +676,7 @@ You can also stage and commit Parquet files to a storage path and additionally c
     def stageAndCommitParquetToDB(connection: HadoopDBConnector)(destBasePath: String, snapshotFolder: Option[String] = None, partitions: Seq[String] = Seq.empty, repartition: Boolean = true)(labels: String*): SparkDataFlow
 ```
 The action is also called in an identical way to the above `stageAndCommitParquet` action with identical parameters exception with the addition of a HadoopDBConnector object. This object manages the connection to and schema creation for a specific Hadoop database service and it's creation is detailed in the [Hadoop Database Connectors](Hadoop-Database-Connectors) page.
+
+The name of the label will become the name of the table created for that corresponding label, therefore use the [Alias Label Action](#alias-label-action) to control the final label name.
+
+**Note:** This action does not have an overwrite option as some databases do not handle shifting files well, therefore you should use the [snappshotting](#snapshotting) mechanism with an increasing timestamp value for the snapshot flag to allow for table updating.
