@@ -449,5 +449,62 @@ flow.transform("table1")("prunedtable")(_.select("column1"))
 ```
 
 ## Writing Labels
+The actions in this section deal with writing Datasets on a flow. They take one or more input labels and produce no output labels.
+
+### Writing CSVs
+There are two actions for writing CSV files, one for writing several labels and one for writing a single partitioned CSV. Both actions allow you to provide an optional options `Map` to pass custom writer options to Spark (see [DataFrameWriter](https://spark.apache.org/docs/2.2.0/api/java/org/apache/spark/sql/DataFrameWriter.html#csv-java.lang.String-)).
+
+**Writing non-partitioned CSVs:**
+```scala
+    /**
+      * Writes out data set as csv.
+      *
+      * @param basePath  - path in which folders will be created
+      * @param labels    - labels whose data set will be written out
+      * @param options   - list of options to apply to the dataframewriter
+      * @param overwrite - whether to overwrite existing data
+      * @param numFiles  - number of files to produce as output
+      * @return
+      */
+    def writeCSV(basePath: String, options: Map[String, String] = Map.empty, overwrite: Boolean = false, numFiles: Option[Int] = Some(1))(labels: String*): SparkDataFlow
+```
+This action takes a base path to write all labels into, a list of labels to write out and a list of optional parameters including a Map of Spark writer options, a boolean parameter to allow overwriting of existing data and an Option parameter allowing you to control how many individual CSV files are generated per label.
+
+For example, to write the labels `table1` and `table2` into the path `/output/` you would use the following action invocation:
+```scala
+flow.writeCSV("/output")("table1", "table2)
+```
+The resulting folder structure would look like:
+```scala
+table1: /output/table1
+table2: /output/table2
+```
+
+**Writing partitioned CSVs:**
+```scala
+    /**
+      * Writes out data set as csv, can have partitioned columns.
+      *
+      * @param basePath         - base path of the label, label will be added to it
+      * @param repartition      - repartition dataframe on partition columns
+      * @param options          - list of options to apply to the dataframewriter
+      * @param label            - label whose data set will be written out
+      * @param partitionColumns - optional list of partition columns, which will become partition folders
+      * @return
+      */
+    def writePartitionedCSV(basePath: String, repartition: Boolean = true, options: Map[String, String] = Map.empty)(label: String, partitionColumns: String*): SparkDataFlow
+```
+The write partitioned CSV action requires a base path to write the label into, the label to write, a list of partition columns to partition the resulting CSV by and three optional parameters including a flag to force a repartition of the Dataset before it is written, a flag to overwrite existing label data and a Map of options to apply to the CSV writer.
+
+For example, to write the label `table1` as CSV partitioned by `column1` into the base path `/output/` you would use the following action invocation:
+```scala
+flow.writePartitionedCSV("/output")("table1", "column1")
+```
+The resulting folder structure would look like:
+```scala
+table1: /output/table1/column1=.../
+```
+
+### Writing Parquet Files
 
 ### Staging and Committing Labels
