@@ -559,6 +559,23 @@ table1: /output/table1/column1=.../
 ```
 
 ### Generic Write Action
-There is a generic write action 
+There is a generic write action you can use to write labels when the provided more specific write actions do not fit your use case:
+```scala
+    /**
+      * Base function for all write operation on current data flow, in most of the cases users should use more specialised one.
+      *
+      * @param label - label whose data set will be written out
+      * @param pre   - dataset transformation function
+      * @param dfr   - dataframe writer function
+      */
+    def write(label: String, pre: Dataset[_] => Dataset[_], dfr: DataFrameWriter[_] => Unit): SparkDataFlow
+```
+The write action takes a label to write, a function that defines a pre-write transformation on the Dataset and a function that defines the write operation on the Spark DataFrameWriter.
 
+You should be able to express the majority of non-standard write operations using this action.
+
+For example, to write 10 records from the label `table1` as JSON to path `/output/table1` you would use the following action invocation:
+```scala
+flow.write("table1", _.limit(10), _.json("/output/table1"))
+```
 ### Staging and Committing Labels
