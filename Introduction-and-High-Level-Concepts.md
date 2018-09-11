@@ -10,7 +10,8 @@ You might first want to perform some cleanup on the raw tables, then create the 
 For example, a data pipeline may look something like the following:
 ![](https://user-images.githubusercontent.com/7922346/45351288-bd9db880-b5ad-11e8-8a00-6c8afb2d196d.png)
 
-Some steps (like cleaning up the raw tables) can be performed independently of each other, while others (like the join) have a dependency on previous step. In an ideal world, we would like to be able to run the independent steps in parallel, and run ones with dependencies as soon as their dependent steps are finished.
+#### Waimak for orchestration
+Some steps (like cleaning up the raw tables) can be performed independently of each other, while others (like the join) have a dependency on one or more previous steps. In an ideal world, we would like to be able to run the independent steps in parallel, and run ones with dependencies as soon as their dependent steps are finished.
 
 This is not very easy to do! We could use a scheduling tool (such as Oozie) but tools like this have a major drawback; each bit of Spark logic is treated as a separate Spark application in YARN, and therefore needs its own Driver (which takes up one container in YARN). Therefore we can quickly end up in a situation where all of our containers are running Drivers and there aren't any left to actually do any work.
 
