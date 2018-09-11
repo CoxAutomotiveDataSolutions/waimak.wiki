@@ -327,6 +327,27 @@ The show action takes a label and calls the Spark `show` function on the underly
     def show(label: String): SparkDataFlow
 ```
 
+The usage of `show` is straightforward:
+```scala
+flow.show("table1")
+```
+
+### Print Schema Action
+The print schema action is similar to the show action, however it will print the underlying schema of a label's Dataset to the console:
+```scala
+    /**
+      * Prints DataSet's schema to console.
+      *
+      * @param label
+      * @return
+      */
+    def printSchema(label: String): SparkDataFlow
+```
+
+The usage of `printSchema` is also straightforward:
+```scala
+flow.printSchema("table1")
+```
 ## Intercepting Labels
 
 ### Cache as Parquet Action
