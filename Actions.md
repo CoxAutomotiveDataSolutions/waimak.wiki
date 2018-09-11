@@ -276,6 +276,42 @@ For example, to join two tables `table1` and `table2` on column `column1` and pr
 flow.sql("table1", "table2")("joinedtable", "SELECT * FROM table1 t1 INNER JOIN table2 t2 ON t1.column1 = t2.column1")
 ```
 
+### Alias Label Action
+You can use the alias action to create an alias for an existing label without changing the underlying Dataset. This is useful if you want to control the name of the output label written out:
+```scala
+    /**
+      * Creates an alias for an existing label, it will point to the same DataSet. This can be used when reading table
+      * with one name and saving it with another without any transformations.
+      *
+      * @param from
+      * @param to
+      * @return
+      */
+    def alias(from: String, to: String): SparkDataFlow
+```
+
+For example, to alias the label `joinedtable` as `processoutput` so it can be written out as this label you would use the following action invocation:
+```scala
+flow.alias("joinedtable", "processoutput")
+```
+
+### Partition Sort Action
+A convenience action to assist with reducing the number of small files written out by a label, the partition sort action will repartition a label by a list of columns and optionally sort by a set of columns within those partitions:
+```scala
+     /**
+      * Before writing out data with partition folders, to avoid lots of small files in each folder, DataSet needs
+      * to be reshuffled. Optionally it can be sorted as well within each partition.
+      *
+      * This also can be used if you need to solve problem with Secondary Sort, use mapPartitions on the output.
+      *
+      * @param input
+      * @param output
+      * @param partitionCol - columns to repartition/shuffle input data set
+      * @param sortCols     - optional sort withing partition columns
+      * @return
+      */
+    def partitionSort(input: String, output: String)(partitionCol: String*)(sortCols: String*): SparkDataFlow
+```
 ## Interceptors
 
 ## Writing Labels
