@@ -1,1 +1,3 @@
-TBD
+TBD...
+
+Creating connectors, allowing for updatable tables and force recreate flag.
