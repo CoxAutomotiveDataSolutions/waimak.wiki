@@ -224,6 +224,35 @@ For example, this action can be used to open `json` files using the Spark API:
 ## Transforming Labels
 Transformation actions take one or more input labels and produce a single output label.
 
+### Generic Transform Actions
+
+The most common and useful transformation actions are the generic transformation actions, allowing you to transform any number of input Datasets into a single Dataset using Spark Dataset functions:
+
+```scala
+    /**
+      * Transforms 1 input DataSet to 1 output DataSet using function f, which is a scala function.
+      *
+      */
+    def transform(a: String)(output: String)(f: Dataset[_] => Dataset[_]): SparkDataFlow
+
+    // There are 12 transform actions, from one input label to twelve input labels
+
+    /**
+      * Transforms 12 input DataSets to 1 output DataSet using function f, which is a scala function.
+      */
+    def transform(a: String, b: String, c: String, d: String, e: String, g: String, h: String, i: String, k: String, l: String, n: String, o: String)
+                 (output: String)
+                 (f: (Dataset[_], Dataset[_], Dataset[_], Dataset[_], Dataset[_], Dataset[_], Dataset[_], Dataset[_], Dataset[_], Dataset[_], Dataset[_], Dataset[_]) => Dataset[_]): SparkDataFlow
+```
+The transform actions take from one to twelve input labels, an output label and a function with the same number of arguments as input labels.
+
+For example, to join two tables `table1` and `table2` on column `column1` and produce a joined table `joinedtable` you would do the following:
+```scala
+flow.transform("table1", "table2")("joinedtable"){
+  (table1, table2) => table1.join(table2, "column1")
+}
+```
+
 ## Interceptors
 
 ## Writing Labels
