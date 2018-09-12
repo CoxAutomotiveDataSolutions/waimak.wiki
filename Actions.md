@@ -611,7 +611,7 @@ For example, to write 10 records from the label `table1` as JSON to path `/outpu
 flow.write("table1", _.limit(10), _.json("/output/table1"))
 ```
 ### Staging and Committing Labels
-We running a complex data pipeline with multiple outputs you often only want to commit the outputs if all outputs were successful, preventing a partial or incomplete right. Stage and commit actions are a way to solve this problem using the [Cache as Parquet Actions](#cache-as-parquet-action) described earlier.
+We running a complex data pipeline with multiple outputs you often only want to commit the outputs if all outputs were successful, preventing a partial or incomplete write. Stage and commit actions are a way to solve this problem using the [Cache as Parquet Actions](#cache-as-parquet-action) described earlier.
 
 During the flow definition you mark any outputs you wish to be committed on successful flow execution using one of the stage and commit actions. If all outputs on the flow that were marked as stage and commit have been successfully generated then they will be committed to storage at once. If some of the Datasets failed to be generated then none of the labels will be committed.
 
