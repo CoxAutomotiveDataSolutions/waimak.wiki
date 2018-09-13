@@ -53,7 +53,7 @@ You can override this behaviour when opening labels by using the `openFileCSV` a
 You can control the name of the output labels using in the paths when writing labels by using the `alias` action.
 
 ## Immutable Labels
-The data underneath each label is designed to be immutable (should not change), and each transformation on the data should produce a new label. Whilst it is technically possible to transform an existing label without producing a new label [using Interceptors](#interceptors), their use should be restricted to debugging and specific use-cases. There is no performance penalty for defining multiple intermediary labels instead of a single label.
+The data underneath each label is designed to be immutable (should not change), and each transformation on the data should produce a new label. Whilst it is technically possible to transform an existing label without producing a new label [using Interceptors](#intercepting-labels), their use should be restricted to debugging and specific use-cases. There is no performance penalty for defining multiple intermediary labels instead of a single label.
 
 ## Snapshotting
 The open and write actions use an optional concept of _snapshotting_, a simple folder structure concept used to update entire data-sets without losing previous data-set history.
