@@ -17,7 +17,7 @@ import com.coxautodata.waimak.dataflow.spark.SparkActions._
   * [Opening Labels](#opening-labels)
     + [Opening CSVs](#opening-csvs)
     + [Opening Parquets](#opening-parquets)
-    + [Opening Hive/Impala Tables](#opening-hive-impala-tables)
+    + [Opening Hive/Impala Tables](#opening-hiveimpala-tables)
     + [Generic Open Actions](#generic-open-actions)
   * [Transforming Labels](#transforming-labels)
     + [Generic Transform Actions](#generic-transform-actions)
