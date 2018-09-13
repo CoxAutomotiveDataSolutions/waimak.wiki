@@ -76,6 +76,8 @@ The `table1` label will conflict in this case even though they reference differe
 
 To solve this problem, actions where labels conflicts could be possible also ask for an optional `outputPrefix`. This will put a prefix on all labels opened using this action, i.e. an output prefix of `old` and a label of `table1` will produce a label of `old_table1`.
 
+As `outputPrefix` is an option type you will have to specify it as a `Some` value by passing your optional string as: `Some("prefix")`.
+
 **Note:** An underscore is inserted between the output prefix and label.
 
 # Action Definitions
