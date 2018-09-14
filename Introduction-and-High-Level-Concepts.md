@@ -8,7 +8,8 @@ As an example, many organisations have relational data, and in order to provide 
 You might first want to perform some cleanup on the raw tables, then create the joined-up datasets, and surface (e.g. as Hive tables) all of the cleaned-up tables in addition to the created datasets.
 
 For example, a data pipeline may look something like the following:
-![](https://user-images.githubusercontent.com/7922346/45558556-1b453580-b838-11e8-86db-52387ec260d2.png)
+
+![](https://user-images.githubusercontent.com/7922346/45558891-e5ed1780-b838-11e8-92fe-1b4d0cfb9ae3.png)
 
 #### Waimak for orchestration
 Some steps (like cleaning up the raw tables) can be performed independently of each other, while others (like the joins) have a dependency on one or more previous steps. In an ideal world, we would like to be able to run the independent steps in parallel, and run ones with dependencies as soon as their dependent steps are finished.
