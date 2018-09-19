@@ -20,3 +20,7 @@ Waimak is an alternative for parallelising your Spark data pipelines, and levera
 
 #### Waimak for quicker prototype-to-production
 COMING SOON
+
+## High Level Concepts (flows, actions and labels)
+With Waimak, users think of their business logic as a complex data flow from the start: we call each unit of logic (e.g  _join table x to table y_) an **action**, with each action declaring **input labels** and **output labels** (dependencies). Waimak uses the declared input and output labels to build an execution DAG to ensure that each unit of logic gets executed as soon as its dependencies have run.
+
