@@ -37,6 +37,20 @@ Creating an application using Waimak typically consists of three stages:
  The fully described flow application can then be executed by Waimak, with each action being executed in turn (and parallel if possible) depending on the dependency between Waimak actions
 
 ## Creating a Flow
+You can create an empty Waimak flow by including the following import and calling the Waimak flow builder:
+```scala
+import com.coxautodata.waimak.dataflow.Waimak
+
+val emptyFlow = Waimak.sparkFlow(spark)
+```
+
+The `Waimak.sparkFlow` function requires that you pass in a `SparkSession` object. In most interactive shells this will be the `spark` variable by default.
+
+Some actions such as the [Cache as Parquet Action](https://github.com/CoxAutomotiveDataSolutions/waimak/wiki/Actions#cache-as-parquet-action) and [Stage and Commit Actions](https://github.com/CoxAutomotiveDataSolutions/waimak/wiki/Actions#staging-and-committing-labels) require a temporary folder for their underlying staging mechanisms. If you need to use these actions you will also have to provide an additional temporary folder path to the builder function:
+
+```scala
+val emptyFlow = Waimak.sparkFlow(spark, "/tmp/")
+```
 
 ## Adding Actions
 
