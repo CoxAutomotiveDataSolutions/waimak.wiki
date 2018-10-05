@@ -1,11 +1,10 @@
 This page describes the initial steps for getting a basic Waimak application up and running. It is assumed you know the concepts behind Waimak, therefore please read the [Introduction and High Level Concepts](Introduction-and-High-Level-Concepts) page before beginning.
 
 # Getting Waimak
-Waimak is published in [Maven Central](https://search.maven.org/search?q=g:com.coxautodata) and will be available to use by all POM-compatible build tools and applications.
-
 Waimak consists of a number of modules, with the core functionality being provided by the `waimak-core_2.11` module name. A complete list of all the Waimak modules and the functionality they provide is given in the [Project `README.md`](https://github.com/CoxAutomotiveDataSolutions/waimak/blob/develop/README.md#importing-waimak).
 
 ## Importing Waimak
+Waimak is published in [Maven Central](https://search.maven.org/search?q=g:com.coxautodata) and will be available to use by all POM-compatible build tools and applications.
 
 ### Maven
 You can import Waimak into your Maven project by adding the following dependency to your POM:
@@ -17,9 +16,14 @@ You can import Waimak into your Maven project by adding the following dependency
         </dependency>
 ```
 ### Spark Shell
+Waimak can also be imported into the interactive Spark Shell by providing the `--packages` option:
+
+```plaintext
+spark-shell --packages "com.coxautodata:waimak-core_2.11:1.5.1"
+```
 
 ## Handling the Spark dependency
-Waimak uses a concept of _bring your own Spark version_ to handle the Spark dependency, meaning that Waimak is not dependent on any particular version or release of Apache Spark. This allows a user to pick a version of Spark they wish to use for their application and Waimak will typically be happy to use this version. Waimak achieves this by marking it's Spark dependency as [optional](https://maven.apache.org/guides/introduction/introduction-to-optional-and-excludes-dependencies.html). Waimak should be compatible against any version and distribution of Spark <= 2.2 however the list of currently tested versions can be found under the profile section in the [Waimak POM](https://github.com/CoxAutomotiveDataSolutions/waimak/blob/develop/pom.xml#L80).
+Waimak uses a concept of _bring-your-own Spark version_ to handle the Spark dependency, meaning that Waimak is not dependent on any particular version or release of Apache Spark. This allows a user to pick a version of Spark they wish to use for their application and Waimak will typically be happy to use this version. Waimak achieves this by marking it's Spark dependency as [optional](https://maven.apache.org/guides/introduction/introduction-to-optional-and-excludes-dependencies.html). Waimak should be compatible with any version and distribution of Spark <= 2.2 however the list of currently tested versions can be found under the profile section in the [Waimak POM](https://github.com/CoxAutomotiveDataSolutions/waimak/blob/develop/pom.xml#L80).
 
 # Defining and Running a Flow
 
