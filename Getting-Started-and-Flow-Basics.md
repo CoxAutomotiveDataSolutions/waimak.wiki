@@ -49,10 +49,13 @@ The `Waimak.sparkFlow` function requires that you pass in a `SparkSession` objec
 Some actions such as the [Cache as Parquet Action](https://github.com/CoxAutomotiveDataSolutions/waimak/wiki/Actions#cache-as-parquet-action) and [Stage and Commit Actions](https://github.com/CoxAutomotiveDataSolutions/waimak/wiki/Actions#staging-and-committing-labels) require a temporary folder for their underlying staging mechanisms. If you need to use these actions you will also have to provide an additional temporary folder path to the builder function:
 
 ```scala
-val emptyFlow = Waimak.sparkFlow(spark, "/tmp/")
+val emptyFlow = Waimak.sparkFlow(spark, "/tmp/project_name")
 ```
 
+**Note:** When providing a temporary folder it is advisable to provide a unique path for each project to prevent confliction between projects.
+
 ## Adding Actions
+Explain flow is immutable
 
 ## Executing a Flow
 
