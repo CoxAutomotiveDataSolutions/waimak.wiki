@@ -27,7 +27,8 @@ Waimak uses a concept of _bring-your-own Spark version_ to handle the Spark depe
 
 # Defining and Running a Flow
 Creating an application using Waimak typically consists of three stages:
-1. Creating an initial empty flow
+1. **Creating an initial empty flow** 
+ adfsdfa
 2. Adding actions to the flow to build up an application
 3. Executing the flow
 
