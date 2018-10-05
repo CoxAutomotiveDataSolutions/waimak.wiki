@@ -31,11 +31,11 @@ Creating an application using Waimak typically consists of three stages:
 
  All Waimak flows begin with an empty `DataFlow` object on which actions can be added
 
-2. Adding actions to the flow to build up an application
+2. **Adding actions to the flow to build up an application** 
 
  Many Waimak actions can be added to a flow to create a complete flow object that describes your application
 
-3. Executing the flow
+3. **Executing the flow** 
 
  The fully described flow application can then be executed by Waimak, with each action being executed in turn (and parallel if possible) depending on the dependency between Waimak actions
 
