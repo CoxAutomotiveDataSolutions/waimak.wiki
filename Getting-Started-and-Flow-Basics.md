@@ -96,17 +96,38 @@ The data referenced by the labels is also immutable hence every transformation w
 ## Executing a Flow
 Once you have finished constructing your Waimak flow you can execute the flow using an Executor. The Executor will analyse the flow pass to is and execute the underlying Spark transformations and actions. The Executor manages all the dependencies between labels, ensures all actions are executed in the correct order and will try to execute independent actions in parallel.
 
-To execute a flow, construct an executor object and pass in the flow to the execute method:
+To execute a flow you must construct an executor object and pass in the flow to the execute method:
 
 ```scala
 import com.coxautodata.waimak.dataflow.Waimak
 
+val executor = Waimak.sparkExecutor()
 executor.execute(writeUniqueCustomerIdsFlow)
 ```
 
 The executors can be configured and tuned for an application, however the default executor configuration is typically fine for most use cases. Executor configuration and tuning is covered in the [Executor](Executors) page.
 
 ## Putting it all Together
+To put everything covered above together, we can write a simple application that reads in a CSV containing "customer" data, finds the unique "ids" in the file and writes it to an output location in Parquet:
+
+```scala
+# Import Waimak builders and actions
+import com.coxautodata.waimak.dataflow.Waimak
+import com.coxautodata.waimak.dataflow.spark.SparkActions._
+
+# Create an empty flow
+val emptyFlow = Waimak.sparkFlow(spark)
+
+# Build up our application by adding actions
+val writeUniqueCustomerIdsFlow = emptyFlow
+                                  .openFileCSV("/files/customer.csv", "customer")
+                                  .transform("customer")("unique_customer_ids")(df => df.select('id).distinct)
+                                  .writeParquet("/output")("unique_customer_ids")                 
+
+# Create an executor and execute the flow
+val executor = Waimak.sparkExecutor()
+executor.execute(writeUniqueCustomerIdsFlow)
+```
 
 # Where To Go Next
 
