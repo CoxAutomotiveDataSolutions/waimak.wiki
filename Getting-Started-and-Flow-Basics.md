@@ -118,7 +118,7 @@ import com.coxautodata.waimak.dataflow.spark.SparkActions._
 // Create an empty flow
 val emptyFlow = Waimak.sparkFlow(spark)
 
-# Build up our application by adding actions
+// Build up our application by adding actions
 val writeUniqueCustomerIdsFlow = emptyFlow
                                   .openFileCSV("/files/customer.csv", "customer")
                                   .transform("customer")("unique_customer_ids")(df => df.select('id).distinct)
