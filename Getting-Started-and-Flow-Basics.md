@@ -111,11 +111,11 @@ The executors can be configured and tuned for an application, however the defaul
 To put everything covered above together, we can write a simple application that reads in a CSV containing "customer" data, finds the unique "ids" in the file and writes it to an output location in Parquet:
 
 ```scala
-# Import Waimak builders and actions
+// Import Waimak builders and actions
 import com.coxautodata.waimak.dataflow.Waimak
 import com.coxautodata.waimak.dataflow.spark.SparkActions._
 
-# Create an empty flow
+// Create an empty flow
 val emptyFlow = Waimak.sparkFlow(spark)
 
 # Build up our application by adding actions
@@ -124,7 +124,7 @@ val writeUniqueCustomerIdsFlow = emptyFlow
                                   .transform("customer")("unique_customer_ids")(df => df.select('id).distinct)
                                   .writeParquet("/output")("unique_customer_ids")                 
 
-# Create an executor and execute the flow
+// Create an executor and execute the flow
 val executor = Waimak.sparkExecutor()
 executor.execute(writeUniqueCustomerIdsFlow)
 ```
