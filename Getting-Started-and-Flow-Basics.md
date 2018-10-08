@@ -79,6 +79,19 @@ val flowWithRead = emptyFlow.openFileCSV("/files/customer.csv", "customer")
 ```
 
 ### Labels as References to Underlying Data
+In Waimak, actions use labels (i.e. String values) to reference underlying Datasets. These labels are used in all Waimak actions and the executor forms a dependency graph at execution time to allow as much computation as possible to be done in parallel.
+
+For example, in the flowing code snipped a CSV file is opened and assigned a label value of "customer". A subsequent action then references the "customer" label, transforms the underlying data and assigned to result to a new label "unique_customer_ids". An write action then references the transformed data by using label "unique_customer_ids" and writes the result to a path. The write action does not require an output label as there is no result to assign:
+
+```scala
+import com.coxautodata.waimak.dataflow.spark.SparkActions._
+
+val writeUniqueCustomerIdsFlow = emptyFlow
+                                  .openFileCSV("/files/customer.csv", "customer")
+                                  .transform("customer")("unique_customer_ids")(df => df.select('id).distinct)
+                                  .writeParquet("/output")("unique_customer_ids")                              
+```
+The data referenced by the labels is also immutable hence every transformation will produce a new label, leaving the previous label unchanged. This concept is explained on the Actions page under the [Immutable Labels](https://github.com/CoxAutomotiveDataSolutions/waimak/wiki/Actions#immutable-labels) heading.
 
 ## Executing a Flow
 
