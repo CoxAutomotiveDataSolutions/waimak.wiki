@@ -46,7 +46,7 @@ val emptyFlow = Waimak.sparkFlow(spark)
 
 The `Waimak.sparkFlow` function requires that you pass in a `SparkSession` object. In most interactive shells this will be the `spark` variable by default.
 
-Some actions such as the [Cache as Parquet Action](https://github.com/CoxAutomotiveDataSolutions/waimak/wiki/Actions#cache-as-parquet-action) and [Stage and Commit Actions](https://github.com/CoxAutomotiveDataSolutions/waimak/wiki/Actions#staging-and-committing-labels) require a temporary folder for their underlying staging mechanisms. If you need to use these actions you will also have to provide an additional temporary folder path to the builder function:
+Some actions such as the [Cache as Parquet Action](Actions#cache-as-parquet-action) and [Stage and Commit Actions](Actions#staging-and-committing-labels) require a temporary folder for their underlying staging mechanisms. If you need to use these actions you will also have to provide an additional temporary folder path to the builder function:
 
 ```scala
 val emptyFlow = Waimak.sparkFlow(spark, "/tmp/project_name")
@@ -70,7 +70,7 @@ val flowWithThreeActions = flowWithAction
                             .addAction(..)
 ```
 
-All of the standard actions available are described in the [Actions](https://github.com/CoxAutomotiveDataSolutions/waimak/wiki/Actions) page. To make them available to use on a flow object you must include the following import statement:
+All of the standard actions available are described in the [Actions](Actions) page. To make them available to use on a flow object you must include the following import statement:
 
 ```scala
 import com.coxautodata.waimak.dataflow.spark.SparkActions._
