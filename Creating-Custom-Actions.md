@@ -1,0 +1,1 @@
+How to create a action, using Simple Action and by extending trait
