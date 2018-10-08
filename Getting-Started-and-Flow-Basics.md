@@ -135,11 +135,11 @@ You should now be able to construct Spark applications using a structured approa
 * **[Actions](actions) and [Advanced Actions](advanced-actions)**   
  Waimak includes many built-in Actions, most of which are listed with examples in the above pages
 
-* **[Creating Custom Actions](Creating-Custom-Actions)**  
- This page describes how to create custom actions for situations when the built-in actions do not cover required functionality
-
 * **[Flow Best Practices](Flow-Best-Practices)**  
  Best practices to use when defining and structuring your flow
+
+* **[Creating Custom Actions](Creating-Custom-Actions)**  
+ This page describes how to create custom actions for situations when the built-in actions do not cover required functionality
 
 * **[Executors](Executors)**  
  Configuring and tuning the Executor object
