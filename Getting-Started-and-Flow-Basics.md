@@ -1,5 +1,18 @@
 This page describes the initial steps for getting a basic Waimak application up and running. It is assumed you know the concepts behind Waimak, therefore please read the [Introduction and High Level Concepts](Introduction-and-High-Level-Concepts) page before beginning.
 
+- [Getting Waimak](#getting-waimak)
+  * [Importing Waimak](#importing-waimak)
+    + [Maven](#maven)
+    + [Spark Shell](#spark-shell)
+  * [Handling the Spark dependency](#handling-the-spark-dependency)
+- [Defining and Running a Flow](#defining-and-running-a-flow)
+  * [Creating a Flow](#creating-a-flow)
+  * [Adding Actions](#adding-actions)
+    + [Labels as References to Underlying Data](#labels-as-references-to-underlying-data)
+  * [Executing a Flow](#executing-a-flow)
+  * [Putting it all Together](#putting-it-all-together)
+- [Where To Go Next](#where-to-go-next)
+
 # Getting Waimak
 Waimak consists of a number of modules, with the core functionality being provided by the `waimak-core_2.11` module name. A complete list of all the Waimak modules and the functionality they provide is given in the [Project `README.md`](https://github.com/CoxAutomotiveDataSolutions/waimak/blob/develop/README.md#importing-waimak).
 
