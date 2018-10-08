@@ -132,12 +132,14 @@ executor.execute(writeUniqueCustomerIdsFlow)
 # Where To Go Next
 You should now be able to construct Spark applications using a structured approach with Waimak. There is much more to Waimak, some of which is covered in the following pages:
 
-* [Actions](actions) and [Advanced Actions](advanced-actions)   
+* **[Actions](actions) and [Advanced Actions](advanced-actions)**   
  Waimak includes many built-in Actions, most of which are listed with examples in the above pages
 
-* [Creating Custom Actions](Creating-Custom-Actions)  
+* **[Creating Custom Actions](Creating-Custom-Actions)**  
  This page describes how to create custom actions for situations when the built-in actions do not cover required functionality
 
-Structuring Flows
+* **[Flow Best Practices](Flow-Best-Practices)**  
+ Best practices to use when defining and structuring your flow
 
-Executors
+* **[Executors](Executors)**  
+ Configuring and tuning the Executor object
