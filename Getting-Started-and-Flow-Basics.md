@@ -57,7 +57,26 @@ val emptyFlow = Waimak.sparkFlow(spark, "/tmp/project_name")
 ## Adding Actions
 Once you have a flow object, actions can then be added to the flow to form a complete description of your application. It is important to note that the actions are _not_ performed when they are added to the flow but instead are performed later when the flow objected is [executed](#executing-a-flow).
 
-Explain flow is immutable
+Actions are added directly onto the flow object by calling methods on the flow:
+```scala
+val flowWithAction = emptyFlow.addAction(..)
+```
+
+The flow object is immutable, meaning that it cannot change once created, so when actions are added onto a flow a new flow with the additional actions is created. You must assign the new flow object created by the add action to a value to save it's state. Multiple actions can also be called in a row to produce a new flow containing all the actions that were called:
+
+```scala
+val flowWithThreeActions = flowWithAction 
+                            .addAction(..)
+                            .addAction(..)
+```
+
+All of the standard actions available are described in the [Actions](https://github.com/CoxAutomotiveDataSolutions/waimak/wiki/Actions) page. To make them available to use on a flow object you must use the following import statement:
+
+```scala
+import com.coxautodata.waimak.dataflow.spark.SparkActions._
+
+val flowWithRead = emptyFlow.openFileCSV("/files/customer.csv", "customer")
+```
 
 ## Executing a Flow
 
