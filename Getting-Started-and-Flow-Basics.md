@@ -91,7 +91,7 @@ val writeUniqueCustomerIdsFlow = emptyFlow
                                   .transform("customer")("unique_customer_ids")(df => df.select('id).distinct)
                                   .writeParquet("/output")("unique_customer_ids")                              
 ```
-The data referenced by the labels is also immutable hence every transformation will produce a new label, leaving the previous label unchanged. This concept is explained on the Actions page under the [Immutable Labels](https://github.com/CoxAutomotiveDataSolutions/waimak/wiki/Actions#immutable-labels) heading.
+The data referenced by the labels is also immutable hence every transformation will produce a new label, leaving the previous label unchanged. This concept is explained on the Actions page under the [Immutable Labels](Actions#immutable-labels) heading.
 
 ## Executing a Flow
 Once you have finished constructing your Waimak flow you can execute the flow using an Executor. The Executor will analyse the flow pass to is and execute the underlying Spark transformations and actions. The Executor manages all the dependencies between labels, ensures all actions are executed in the correct order and will try to execute independent actions in parallel.
