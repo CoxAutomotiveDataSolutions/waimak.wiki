@@ -2,6 +2,8 @@ Welcome to the Waimak wiki!
 
 **If you are new to Waimak** we suggest starting with the [Introduction and High Level Concepts](Introduction-and-High-Level-Concepts) page to understand the concepts behind Waimak. The [Getting Started and Flow Basics](Getting-Started-and-Flow-Basics) page then demonstrates how to build simple applications using Waimak.
 
+**If you are looking for documentation on how to use Waimak** then the [Actions](Actions) and [Advanced Actions](Advanced-Actions) pages document the available built-in functionality in Waimak.
+
 ### Pages
 
 Page | Description
