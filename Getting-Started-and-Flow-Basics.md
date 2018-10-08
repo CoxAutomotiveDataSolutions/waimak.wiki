@@ -70,13 +70,15 @@ val flowWithThreeActions = flowWithAction
                             .addAction(..)
 ```
 
-All of the standard actions available are described in the [Actions](https://github.com/CoxAutomotiveDataSolutions/waimak/wiki/Actions) page. To make them available to use on a flow object you must use the following import statement:
+All of the standard actions available are described in the [Actions](https://github.com/CoxAutomotiveDataSolutions/waimak/wiki/Actions) page. To make them available to use on a flow object you must include the following import statement:
 
 ```scala
 import com.coxautodata.waimak.dataflow.spark.SparkActions._
 
 val flowWithRead = emptyFlow.openFileCSV("/files/customer.csv", "customer")
 ```
+
+### Labels as References to Underlying Data
 
 ## Executing a Flow
 
