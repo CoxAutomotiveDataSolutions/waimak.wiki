@@ -52,9 +52,11 @@ Some actions such as the [Cache as Parquet Action](https://github.com/CoxAutomot
 val emptyFlow = Waimak.sparkFlow(spark, "/tmp/project_name")
 ```
 
-**Note:** When providing a temporary folder it is advisable to provide a unique path for each project to prevent confliction between projects.
+**Note:** When providing a temporary folder it is advisable to provide a unique path for each project to prevent conflicting writes between projects.
 
 ## Adding Actions
+Once you have a flow object, actions can then be added to the flow to form a complete description of your application. It is important to note that the actions are _not_ performed when they are added to the flow but instead are performed later when the flow objected is [executed](#executing-a-flow).
+
 Explain flow is immutable
 
 ## Executing a Flow
