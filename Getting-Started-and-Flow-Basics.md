@@ -94,7 +94,7 @@ val writeUniqueCustomerIdsFlow = emptyFlow
 The data referenced by the labels is also immutable hence every transformation will produce a new label, leaving the previous label unchanged. This concept is explained on the Actions page under the [Immutable Labels](Actions#immutable-labels) heading.
 
 ## Executing a Flow
-Once you have finished constructing your Waimak flow you can execute the flow using an Executor. The Executor will analyse the flow pass to is and execute the underlying Spark transformations and actions. The Executor manages all the dependencies between labels, ensures all actions are executed in the correct order and will try to execute independent actions in parallel.
+Once you have finished constructing your Waimak flow you can execute the flow using an Executor. The Executor will analyse the flow passed to it and execute the underlying Spark transformations and actions. The Executor manages all the dependencies between labels, ensures all actions are executed in the correct order and will try to execute independent actions in parallel.
 
 To execute a flow you must construct an executor object and pass in the flow to the execute method:
 
