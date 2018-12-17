@@ -483,6 +483,8 @@ flow.transform("table1")("prunedtable")(_.select("column1"))
 ## Writing Labels
 The actions in this section deal with writing Datasets on a flow. They take one or more input labels and produce no output labels.
 
+For actions used to cleanly commit labels in a production environment, see [Committing labels with Commit and Push](Advanced-Actions#committing-labels-with-commit-and-push) on the [Advanced Actions](Advanced-Actions) page.
+
 ### Writing Hive Tables
 For creating simple Hive tables from labels the `writeHiveManagedTable` can be used. Underneath, this action uses the Spark `saveAsTable` function with the data being written out to the default hive warehouse location as specified in the hive-site configuration.
 
