@@ -32,6 +32,7 @@ import com.coxautodata.waimak.dataflow.spark.SparkActions._
     + [In-place Transform Action](#in-place-transform-action)
     + [Cache as Parquet Action](#cache-as-parquet-action)
   * [Writing Labels](#writing-labels)
+    + [Writing Hive Tables](#writing-hive-tables)
     + [Writing CSVs](#writing-csvs)
     + [Writing Parquet Files](#writing-parquet-files)
     + [Generic Write Action](#generic-write-action)
@@ -484,6 +485,40 @@ flow.transform("table1")("prunedtable")(_.select("column1"))
 
 ## Writing Labels
 The actions in this section deal with writing Datasets on a flow. They take one or more input labels and produce no output labels.
+
+### Writing Hive Tables
+For creating simple Hive tables from labels the `writeHiveManagedTable` can be used. Underneath, this action uses the Spark `saveAsTable` function with the data being written out to the default hive warehouse location as specified in the hive-site configuration.
+
+```scala
+    /**
+      * Writes out the dataset to a Hive-managed table. Data will be written out to the default hive warehouse
+      * location as specified in the hive-site configuration.
+      * Table metadata is generated from the dataset schema, and tables and schemas can be overwritten by setting
+      * the optional overwrite flag to true.
+      *
+      * It is recommended to only use this action in non-production flows as it offers no mechanism for managing
+      * snapshots or cleanly committing table definitions.
+      *
+      * @param database  - Hive database to create the table in
+      * @param overwrite - Whether to overwrite existing data and recreate table schemas if they already exist
+      * @param labels    - List of labels to create as Hive tables. They will all be created in the same database
+      * @return
+      */
+    def writeHiveManagedTable(database: String, overwrite: Boolean = false)(labels: String*): SparkDataFlow = {
+      labels.foldLeft(sparkDataFlow)((flow, label) => {
+        flow.write(label, df => df, applyOverwrite(overwrite) andThen applySaveAsTable(database, label))
+      })
+    }
+```
+
+This action takes in a database in which all the tables will be created, an optional overwrite boolean used to allow tables to be recreated if they already exist and a list of labels that will be created as Hive tables.
+
+For example, to create tables `table1` and `table2` in the database `test_db`, you would like the action like the following:
+```scala
+flow.writeHiveManagedTable("test_db")("table1", "table2")
+```
+
+**It is recommended to only use this action in non-production flows as it offers no mechanism for managing snapshots or cleanly committing table definitions.**
 
 ### Writing CSVs
 There are two actions for writing CSV files, one for writing several labels and one for writing a single partitioned CSV. Both actions allow you to provide an optional options `Map` to pass custom writer options to Spark (see [DataFrameWriter](https://spark.apache.org/docs/2.2.0/api/java/org/apache/spark/sql/DataFrameWriter.html#csv-java.lang.String-)).
