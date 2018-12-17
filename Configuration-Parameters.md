@@ -4,6 +4,6 @@ This page lists configuration parameters used to globally configure Waimak flows
 
 Property Name | Default | Meaning
 ------------- | ------- | -------
-`spark.waimak.fs.defaultFS` | Value of `fs.defaultFS` in `core-site.xml` | asdfasdf
+`spark.waimak.fs.defaultFS` | Value of `fs.defaultFS` in `core-site.xml` | Set URI of the default FileSystem on a Waimak flow. This URI must match and is used by all writes on the flow, including writes to temporary directories.
 
 # Waimak Storage
