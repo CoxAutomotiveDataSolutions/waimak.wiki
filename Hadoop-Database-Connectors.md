@@ -11,8 +11,7 @@ These connection objects are used to connect to an Impala service and are availa
 
 ## Impala connection over JDBC
 The class `ImpalaJDBCConnector` can be used to create a connection to an Impala service using JDBC. It has the following definition:
-```
-scala
+```scala
 case class ImpalaJDBCConnector(sparkSession: SparkSession,
                                jdbcString: String,
                                forceRecreateTables: Boolean = false,
