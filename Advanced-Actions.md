@@ -120,4 +120,10 @@ flow.commit("commit1")("table1", "table2")
 
 ## Forcing label dependencies with Tag and Tag Dependency
 
-Tags, Ingestion from RDBM, Azure Tables, Storage Layer
+Tags, 
+
+# Waimak RDBM Ingestion
+To-do
+
+# Waimak Storage
+To-do
