@@ -61,9 +61,42 @@ The push action has the following definition:
 ```
 The action takes a commit group name (the name given during called to the commit action), and a `DataCommitter` object that provides the commit implementation. Each commit group can be associated with a different DataCommitter object.
 
-**Committing labels and Parquet and optionally to a Metastore:**
-The `ParquetDataCommitter` implementation of `DataCommitter`
+**Committing labels as Parquet and optionally to a Metastore:**
 
+The `ParquetDataCommitter` implementation of `DataCommitter` is provided by `waimak-core` and can be used to commit labels by writing them to storage as Parquet. It can also optionally create and update table definitions in an Hadoop Metastore if an `HadoopDBConnector` object is provided (see the [Hadoop Database Connectors](Hadoop-Database-Connectors) page).
+
+The definition of `ParquetDataCommitter` is as follows:
+
+```scala
+case class ParquetDataCommitter(outputBaseFolder: String) extends DataCommitter {
+
+  /**
+    * Set a snapshot folder for this Parquet Committer
+    */
+  def withSnapshotFolder(folder: String): ParquetDataCommitter
+
+  /**
+    * Set a cleanup strategy for this Parquet Committer
+    */
+  def withCleanupStrategy(strategy: CleanUpStrategy[FileStatus]): ParquetDataCommitter
+
+  /**
+    * Configures a default implementation of a cleanup strategy based on dates encoded into snapshot folder name.
+    *
+    */
+  def withDateBasedSnapshotCleanup(folderPrefix: String, dateFormat: String, numberOfFoldersToKeep: Int): ParquetDataCommitter
+
+  /**
+    * Sets new DB connector
+    */
+  def withHadoopDBConnector(con: HadoopDBConnector): ParquetDataCommitter
+```
+
+The constructor takes a base folder path into which all labels will be written. For example, given a base path of `/example/path/` and a label of `table1` the label will be written out to path `/example/path/table1`.
+
+A snapshot folder can also be optionally given by using the `withSnapshotFolder` function (see [Snapshotting](Actions#snapshotting) on the [Actions](Actions) page). For example, given a snapshot folder of `snapshot_folder=2018_12_17_16_30_10` with a base path of `/example/path/` and a label of `table1` the label will be written out to path `/example/path/table1/snapshot_folder=2018_12_17_16_30_10`
+
+As snapshot folders are append-only, the number of folders and therefore volume of data will increase on every commit. To clean up old snapshot folders the `withCleanupStrategy` function can be used to set a cleanup policy. The `CleanUpStrategy` type is defined as: `type CleanUpStrategy[T] = (TableName, InputSnapshots[T]) => SnapshotsToDelete[T]`.
 
 ## Forcing label dependencies with Tag and Tag Dependency
 
