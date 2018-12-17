@@ -503,11 +503,7 @@ For creating simple Hive tables from labels the `writeHiveManagedTable` can be u
       * @param labels    - List of labels to create as Hive tables. They will all be created in the same database
       * @return
       */
-    def writeHiveManagedTable(database: String, overwrite: Boolean = false)(labels: String*): SparkDataFlow = {
-      labels.foldLeft(sparkDataFlow)((flow, label) => {
-        flow.write(label, df => df, applyOverwrite(overwrite) andThen applySaveAsTable(database, label))
-      })
-    }
+    def writeHiveManagedTable(database: String, overwrite: Boolean = false)(labels: String*): SparkDataFlow
 ```
 
 This action takes in a database in which all the tables will be created, an optional overwrite boolean used to allow tables to be recreated if they already exist and a list of labels that will be created as Hive tables.
