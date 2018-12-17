@@ -13,3 +13,4 @@ Page | Description
 [Actions](Actions) | Overview and example use of the most commonly used flow actions
 [Advanced Actions](Advanced-Actions) | Overview and example use of the more complex and advance-use flow actions
 [Hadoop Database Connectors](Hadoop-Database-Connectors) | Overview of Hadoop Connection objects used to create Hive/Impala tables
+[Configuration Parameters](Configuration-Parameters) |  Configuration parameters used to globally configure Waimak flows
