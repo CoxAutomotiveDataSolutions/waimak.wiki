@@ -29,4 +29,18 @@ ImpalaJDBCConnector(sparkSession,
                     secureProperties = Map("test.username" -> "user", "test.password" -> "password"))
 ```
 
-Creating connectors, allowing for updatable tables and force recreate flag.
+# Hive Connections
+These connection objects are used to connect to a Hive service and are available in the `waimak-hive` package. The Hive SQL dialect is implemented by the `HiveDBConnector` trait and can be extended to provided a custom Hive connection implementation.
+
+## Hive connection via Spark SQL
+The class `HiveSparkSQLConnector` can be used to connect to a Hive service using Spark SQL. Hive support must be enabled on the Spark Session to use this connector (see [Hive Tables in the Spark documentation](https://spark.apache.org/docs/latest/sql-data-sources-hive-tables.html), and all metadata queries will be submitted via the `sparkSession.sql(..)` function.
+
+The Hive Spark SQL connector has the following definition:
+```scala
+case class HiveSparkSQLConnector(sparkFlowContext: SparkFlowContext,
+                                 database: String,
+                                 createDatabaseIfNotExists: Boolean = false,
+                                 forceRecreateTables: Boolean = false)
+```
+
+The constructor takes a `SparkFlowContext` object (available on a `SparkDataFlow` as `flow.flowContext`), a Hive database name, an option `createDatabaseIfNotExists` boolean that tells the connector to create the database if it does not already exist, and an optional boolean flag `forceRecreateTables`. If this flag is set to true all tables committed using this connection object will be dropped and recreated; this flag is useful when the schema of tables may have changed (i.e. new columns are added).
