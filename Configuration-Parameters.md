@@ -7,3 +7,10 @@ Property Name | Default | Meaning
 `spark.waimak.fs.defaultFS` | Value of `fs.defaultFS` in `core-site.xml` | Set the URI of the FileSystem object on a Waimak flow. This URI must match and is used by all staged writes on the flow (i.e. [`ParquetDataCommitter`](Advanced-Actions#committing-groups-with-push) and the [Cache as Parquet action](Actions#cache-as-parquet-action)), including writes to temporary directories, as well as by the [`HadoopDBConnector` objects](Hadoop-Database-Connectors).
 
 # Waimak Storage
+Property Name | Default | Meaning
+------------- | ------- | -------
+`spark.waimak.storage.trashMaxAgeMs` | `86400000` | Maximum age of old region files kept in the .Trash folder after a compaction has happened
+`spark.waimak.storage.smallRegionRowThreshold` | `50000000` | The row number threshold to use for determining small regions to be compacted
+`spark.waimak.storage.hotCellsPerPartition` | `1000000` | Approximate maximum number of cells (numRows * numColumns) to be in each hot partition file. Adjust this to control output file size
+`spark.waimak.storage.coldCellsPerPartition` | `2500000` | Approximate maximum number of cells (numRows * numColumns) to be in each cold partition file. Adjust this to control output file size
+`spark.waimak.storage.recompactAll` | `false` | Whether to recompact all regions regardless of size (i.e. ignore `spark.waimak.storage.smallRegionRowThreshold`)
