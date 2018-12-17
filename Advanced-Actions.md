@@ -96,7 +96,27 @@ The constructor takes a base folder path into which all labels will be written. 
 
 A snapshot folder can also be optionally given by using the `withSnapshotFolder` function (see [Snapshotting](Actions#snapshotting) on the [Actions](Actions) page). For example, given a snapshot folder of `snapshot_folder=2018_12_17_16_30_10` with a base path of `/example/path/` and a label of `table1` the label will be written out to path `/example/path/table1/snapshot_folder=2018_12_17_16_30_10`
 
-As snapshot folders are append-only, the number of folders and therefore volume of data will increase on every commit. To clean up old snapshot folders the `withCleanupStrategy` function can be used to set a cleanup policy. The `CleanUpStrategy` type is defined as: `type CleanUpStrategy[T] = (TableName, InputSnapshots[T]) => SnapshotsToDelete[T]`.
+As snapshot folders are append-only, the number of folders and therefore volume of data will increase on every commit. To clean up old snapshot folders the `withCleanupStrategy` function can be used to set a cleanup policy. The `CleanUpStrategy` type is defined as:
+```scala
+type CleanUpStrategy[T] = (TableName, InputSnapshots[T]) => SnapshotsToDelete[T]
+```
+
+It is a little involved to implement a cleanup strategy, therefore the `withDateBasedSnapshotCleanup` function is available to use a predefined strategy. Given you have written your snapshots with a consistent timestamp format, this strategy will keep a configurable number of the most recent snapshot folders. This function takes a snapshot folder prefix (e.g. this will be `snapshot_folder` in the previous example), a snapshot timestamp format (a Java DateTime formatter pattern, e.g. this will be `yyyy_MM_dd_HH_mm_ss` in the above example),  and the number of snapshot folders to keep.
+
+Finally, you can provide a Metastore connection object to create table schemas in a Hadoop Metastore once the Parquet files have been written. See the [Hadoop Database Connectors](Hadoop-Database-Connectors) page for more information on creating connection objects.
+
+For example, to commit both labels `table1` and `table2` as Parquet to folder `/example/path/`, with a snapshot folder, a data-based cleanup policy and with table definitions in Hive you would do the following:
+```scala
+val connector = HiveSparkSQLConnector(SparkFlowContext(spark), "test_db")
+
+flow.commit("commit1")("table1", "table2")
+    .push("commit1")(
+      ParquetDataCommitter("/example/path")
+       .withSnapshotFolder("snapshot_folder=2018_12_17_16_30_10")
+       .withDateBasedSnapshotCleanup("snapshot_folder", "yyyy_MM_dd_HH_mm_ss", 3)
+       .withHadoopDBConnector(connector)
+    )
+```
 
 ## Forcing label dependencies with Tag and Tag Dependency
 
