@@ -36,7 +36,6 @@ import com.coxautodata.waimak.dataflow.spark.SparkActions._
     + [Writing CSVs](#writing-csvs)
     + [Writing Parquet Files](#writing-parquet-files)
     + [Generic Write Action](#generic-write-action)
-    + [Staging and Committing Labels](#staging-and-committing-labels)
 
 # Action Concepts
 The definitions of the actions are straightforward, however there are a couple of concepts to be aware of when using them:
@@ -65,7 +64,7 @@ For example, given a table `table1`, every time we write out the label we would 
 /path/to/tables/table1/snapshot_key=2018_02_13_10_00_09
 ```
 
-Using this technique we can update the data for a given label whilst leaving the option for rollback or exploring historic snapshots available. Snapshotting is supported by [Opening Labels](#opening-labels), [Writing Labels](#writing-labels) and [Staging and Committing Labels](#staging-and-committing-labels).
+Using this technique we can update the data for a given label whilst leaving the option for rollback or exploring historic snapshots available. Snapshotting is supported by [Opening Labels](#opening-labels), [Writing Labels](#writing-labels) and [Committing labels with Commit and Push](Advanced-Actions#committing-labels-with-commit-and-push).
 
 ## Label Output Prefix
 As described above, labels of Datasets often form part of the path of the underlying data. Sometimes this can become an issue specifically when opening labels that have the same label but are stored in different data locations. For example, opening the following labels maybe cause issues due to duplicate labels depending on which open actions are used:
@@ -446,9 +445,7 @@ table1Dataset.select("column1").limit(10)
 ### Cache as Parquet Action
 The cache as Parquet actions are used to intercept a label and force it to be written to a temporary folder in Parquet (the temporary folder is specified when a new flow is created). The Parquet files are read back and the resulting Dataset is assigned to the intercepted label.
 
-These actions have two main purposes:
-* To simulate the behaviour of Spark's persist to disk. In some cases, in flows with large amounts of forking and column pruning Spark will attempt to cache a pruned version of the Dataset. If columns from the Dataset are needed further in the flow that were pruned from the cached Dataset the Dataset would need to be recomputed.
-* Used in the implementation of [Staging and Committing Labels](#staging-and-committing-labels). See that section for more details of this use.
+These actions have the main purposes simulating the behaviour of Spark's persist to disk. In some cases, in flows with large amounts of forking and column pruning Spark will attempt to cache a pruned version of the Dataset. If columns from the Dataset are needed further in the flow that were pruned from the cached Dataset the Dataset would need to be recomputed.
 
 The main use-case of these actions is very specific, however if you are seeing the same Dataset computed multiple times on a flow and Spark persistence does not prevent the re-computation then these actions may benefit you.
 
@@ -647,73 +644,3 @@ For example, to write 10 records from the label `table1` as JSON to path `/outpu
 ```scala
 flow.write("table1", _.limit(10), _.json("/output/table1"))
 ```
-### Staging and Committing Labels
-When running a complex data pipeline with multiple outputs you often only want to commit the outputs if all outputs were successful, preventing a partial or incomplete write. Stage and commit actions are a way to solve this problem using the [Cache as Parquet Actions](#cache-as-parquet-action) described earlier.
-
-During the flow definition you mark any outputs you wish to be committed on successful flow execution using one of the stage and commit actions. If all outputs on the flow that were marked as stage and commit have been successfully generated then they will be committed to storage at once. If some of the Datasets failed to be generated then none of the labels will be committed.
-
-There are two stage and commit actions: one to commit Parquet files to a storage location, and another to commit Parquet files to a storage location and then create external tables in an Hadoop SQL database service (e.g. Hive, Impala).
-
-As with the [Cache as Parquet Actions](#cache-as-parquet-action), a temporary folder must be specified when creating the initial empty SparkDataFlow object.
-
-**Stage and Commit Parquet files:**
-To stage and commit multiple labels as Parquet files to storage you can use the `stageAndCommitParquet` action:
-```scala
-    /**
-      * Stage a dataframe into the temporary folder. All staged dataframes will then be committed
-      * at the same time at the end of the flow.
-      *
-      * You can optionally give a snapshot folder name so resulting committed table looks like:
-      * /destBasePath/label/snapshotFolder/
-      *
-      * @param destBasePath   Base path
-      * @param labels         Labels of the dataframe to stage
-      * @param snapshotFolder Optional snapshot name
-      * @param partitions     Optionally partition the output
-      * @param repartition    Optionally repartition by partition columns
-      * @return
-      */
-    def stageAndCommitParquet(destBasePath: String, snapshotFolder: Option[String] = None, partitions: Seq[String] = Seq.empty, repartition: Boolean = true)(labels: String*): SparkDataFlow
-```
-This action takes a base path to write all labels into, a list of labels to commit, an optional [Snapshot Folder](#snapshotting), and optional list of partitions to partition the written output by and an optional flag to trigger a repartition before writing out the label. All labels specified in an action will share partitions columns, so if you wish to commit several labels but with different partition columns then call the `stageAndCommitParquet` action once for each label.
-
-For example, to stage and commit the labels `table1` and `table2` to storage path `/output` then you would use the following action invocation:
-```scala
-flow.stageAndCommitParquet("/output")("table1", "table2")
-```
-
-During the flow execution the labels will be written to the temporary storage location. Once all labels have been written out they will be committed to the corresponding base path folder.
-
-In the above example the resulting folder structure would look like:
-```
-table1: /output/table1
-table2: /output/table2
-```
-
-**Stage and Commit Parquet files to a Database:**
-You can also stage and commit Parquet files to a storage path and additionally create an external table schema over the resulting Parquet files in an Hadoop database service. This action functions identically to the previous function but with the added behaviour of schema creation:
-```scala
-    /**
-      * Stage a dataframe into the temporary folder. All staged dataframes will then be committed
-      * at the same time at the end of the flow and then committed to a Hadoop DB.
-      * A table will be created if it does not exist.
-      *
-      * You can optionally give a snapshot folder name so resulting committed table looks like:
-      * /destBasePath/label/snapshotFolder/
-      *
-      * @param connection     Hadoop database connection object. Reuse same object instance for each call of this function
-      *                       to allow reuse of the underlying connection
-      * @param destBasePath   Base path
-      * @param labels         Labels of the dataframe to stage, resulting in the tablename
-      * @param snapshotFolder Optional snapshot name
-      * @param partitions     Optionally partition the output
-      * @param repartition    Optionally repartition by partition columns
-      * @return
-      */
-    def stageAndCommitParquetToDB(connection: HadoopDBConnector)(destBasePath: String, snapshotFolder: Option[String] = None, partitions: Seq[String] = Seq.empty, repartition: Boolean = true)(labels: String*): SparkDataFlow
-```
-The action is also called in an identical way to the above `stageAndCommitParquet` action with identical parameters exception with the addition of a HadoopDBConnector object. This object manages the connection to and schema creation for a specific Hadoop database service and it's creation is detailed in the [Hadoop Database Connectors](Hadoop-Database-Connectors) page.
-
-The name of the label will become the name of the table created for that corresponding label, therefore use the [Alias Label Action](#alias-label-action) to control the final label name.
-
-**Note:** This action does not have an overwrite option as some databases do not handle shifting files well, therefore you should use the [snapshotting](#snapshotting) mechanism with an increasing timestamp value for the snapshot flag to allow for table updating. You can find more information about updating Hadoop table data using this action in the [Hadoop Database Connectors](Hadoop-Database-Connectors) page.
