@@ -1,5 +1,7 @@
 The Hadoop Database Connectors are connection objects used by the [`ParquetDataCommitter` object](Advanced-Actions#committing-groups-with-push) and are a Waimak abstraction over an Hadoop-based Metastore database connection (i.e. Hive or Impala). They are used to generate correct SQL schema DDLs and to manage the schema information in the Metastore.
 
+**Note:** If you are creating tables on a filesystem other than the one specified in `fs.defaultFS` you will need to set the `spark.waimak.fs.defaultFS` parameter (listed in the [Configuration Parameters](Configuration-Parameters#waimak-core) page).
+
 ### Contents
 - [Impala Connections](#impala-connections)
   * [Impala connection over JDBC](#impala-connection-over-jdbc)
