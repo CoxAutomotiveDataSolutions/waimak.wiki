@@ -3,7 +3,7 @@ The Hadoop Database Connectors are connection objects used by the `ParquetDataCo
 # Impala Connections
 These connection objects are used to connect to an Impala service and are available in the `waimak-impala` package. The Impala SQL dialect is implemented by the `ImpalaDBConnector` trait and can be extended to provided a custom Impala connection implementation.
 
-##Impala connection over JDBC
+## Impala connection over JDBC
 The class `ImpalaJDBCConnector` can be used to create a connection to an Impala service using JDBC. It has the following definition:
 ```
 scala
