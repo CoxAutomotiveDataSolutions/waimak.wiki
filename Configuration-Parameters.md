@@ -4,6 +4,6 @@ This page lists configuration parameters used to globally configure Waimak flows
 
 Property Name | Default | Meaning
 ------------- | ------- | -------
-`spark.waimak.fs.defaultFS` | Value of `fs.defaultFS` in `core-site.xml` | Set the URI of the FileSystem object on a Waimak flow. This URI must match and is used by all writes on the flow, including writes to temporary directories.
+`spark.waimak.fs.defaultFS` | Value of `fs.defaultFS` in `core-site.xml` | Set the URI of the FileSystem object on a Waimak flow. This URI must match and is used by all staged writes on the flow (i.e. [`ParquetDataCommitter`](Advanced-Actions#committing-groups-with-push) and the [Cache as Parquet action](Actions#cache-as-parquet-action)), including writes to temporary directories.
 
 # Waimak Storage
