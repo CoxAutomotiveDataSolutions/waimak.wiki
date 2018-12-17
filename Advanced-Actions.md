@@ -119,8 +119,27 @@ flow.commit("commit1")("table1", "table2")
 ```
 
 ## Forcing label dependencies with Tag and Tag Dependency
+Dependencies between actions are by default calculated as a result of output and input labels. For example, given action `a` that outputs `table1` and action `b` that takes as input `table1` and as output `table2`, then `b` becomes dependent on `a`: `[a] -> table1 -> [b] -> table2`.  This means `a` must be executed before `b` can be executed, and Waimak will ensure the actions are executed in this way.
 
-Tags, 
+In some situations it is necessary to ensure one action runs after another action even though there is no dependency introduced with labels. For example, given a flow that writes Parquet files and then reads them back in the same flow, the following code may fail as there is no guarantee the write action will complete before the read action is started:
+```scala
+flow.writeParquet("/example/path")("table1")
+    .openParquet("/example/path")("table1")
+```
+
+To create a dependency between the two actions an ensure the write completes before the read starts tags can be used:
+```scala
+flow.tag("write_table1")(
+      _.writeParquet("/example/path")("table1")
+    )
+    .tagDependency("write_table1")(
+      _.openParquet("/example/path")("table1")
+    )
+```
+
+In the above example, the `tag` action is used to mark a subflow with a given tag. All actions within this subflow will be marked with the current tag. Tag blocks can be nested and actions will be tagged with all the tags for which the action is currently inside.
+
+The `tagDependency` action is then used to mark a subflow as dependent on a given tag. This means that all the actions within this tag dependency block are dependent on the provided tag and must wait for all actions marked with the provided tag to finish before any of them can be executed.
 
 # Waimak RDBM Ingestion
 To-do
