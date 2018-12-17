@@ -7,7 +7,7 @@ import com.coxautodata.waimak.dataflow.spark.SparkActions._
 ```
 
 ## Committing labels with Commit and Push
-When running a complex data pipeline with multiple outputs you often only want to commit the outputs if all outputs were successful, preventing a partial or incomplete write. The Commit and Push actions are a way to solve this problem by creating a dependency on all labels grouped in a commit block using [Tags](#forcing-label-dependencies-with-tag-and-tag-dependency).
+When running a complex data pipeline with multiple outputs you often only want to commit the outputs if all outputs were successful, preventing a partial or incomplete write. The Commit and Push actions are a way to solve this problem by creating a dependency on all labels grouped in a commit block using [Tags](#forcing-action-dependencies-with-tag-and-tag-dependency).
 
 ### Creating commit groups with Commit
 During the flow definition you mark any outputs you wish to be committed on successful flow execution using the commit action. If all outputs on the flow that were marked as stage and commit have been successfully generated then they will be committed to storage at once. If some of the Datasets failed to be generated then none of the labels will be committed.
@@ -118,11 +118,12 @@ flow.commit("commit1")("table1", "table2")
     )
 ```
 
-## Forcing label dependencies with Tag and Tag Dependency
+## Forcing action dependencies with Tag and Tag Dependency
 Dependencies between actions are by default calculated as a result of output and input labels. For example, given action `a` that outputs `table1` and action `b` that takes as input `table1` and as output `table2`, then `b` becomes dependent on `a`: `[a] -> table1 -> [b] -> table2`.  This means `a` must be executed before `b` can be executed, and Waimak will ensure the actions are executed in this way.
 
 In some situations it is necessary to ensure one action runs after another action even though there is no dependency introduced with labels. For example, given a flow that writes Parquet files and then reads them back in the same flow, the following code may fail as there is no guarantee the write action will complete before the read action is started:
 ```scala
+// This may fail
 flow.writeParquet("/example/path")("table1")
     .openParquet("/example/path")("table1")
 ```
