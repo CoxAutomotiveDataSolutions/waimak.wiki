@@ -39,7 +39,7 @@ The commit action has the following definition:
 
 The action takes a commit name that identifies the group all the labels will be added to, an optional list of partitions to partition the output by, and optional repartition flag again used during the writing of the output, an optional cache labels boolean that provides a hint during to cache the underlying label on the flow (see [Cache as Parquet Action](Actions#cache-as-parquet-action)), and a list of labels to add to this commit group.
 
-For example, to commit `table1` and `table2` as a group and to commit `table2` and `table3` to a different group in the same flow you would call the following actions:
+For example, to commit `table1` and `table2` as a group and to commit `table2` and `table3` as a different group in the same flow you would call the following actions:
 ```scala
 flow.commit("group1")("table1")
     .commit("group1")("table2") //This could also be grouped in the above commit action
@@ -47,6 +47,20 @@ flow.commit("group1")("table1")
 ```
 
 The commit action creates groups of labels on the flow, however to actually commit the labels (i.e. writing to storage) a push of the commit group must be called.
+
+### Committing groups with Push
+Once you have defined your groups of labels into commit groups, you need to use the push action to declare how a given commit group should be committed.
+
+The push action has the following definition:
+```scala
+/**
+    * Associates commit name with an implementation of a data committer. There must be only one data committer per one commit name.
+    *
+    */
+  def push(commitName: String)(committer: DataCommitter): this.type
+```
+The action takes a commit group name (the name given during called to the commit action), and a `DataCommitter` object that provides the commit implementation.
+
 ## Forcing label dependencies with Tag and Tag Dependency
 
 Tags, Ingestion from RDBM, Azure Tables, Storage Layer
