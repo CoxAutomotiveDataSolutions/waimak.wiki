@@ -59,7 +59,11 @@ The push action has the following definition:
     */
   def push(commitName: String)(committer: DataCommitter): this.type
 ```
-The action takes a commit group name (the name given during called to the commit action), and a `DataCommitter` object that provides the commit implementation.
+The action takes a commit group name (the name given during called to the commit action), and a `DataCommitter` object that provides the commit implementation. Each commit group can be associated with a different DataCommitter object.
+
+**Committing labels and Parquet and optionally to a Metastore:**
+The `ParquetDataCommitter` implementation of `DataCommitter`
+
 
 ## Forcing label dependencies with Tag and Tag Dependency
 
