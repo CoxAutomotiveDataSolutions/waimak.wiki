@@ -16,6 +16,17 @@ case class ImpalaJDBCConnector(sparkSession: SparkSession,
 
 The constructor takes a SparkSession object, a JDBC connection string to the Impala service, and an optional boolean flag `forceRecreateTables`. If this flag is set to true all tables committed using this connection object will be dropped and recreated; this flag is useful when the schema of tables may have changed (i.e. new columns are added).
 
-The constructor also takes an optional Java `Properties` object as `properties` and an optional `Map[String, String]` object as `secureProperties`. The `properties` object is passed to the JDBC connection to provide extra connection parameters (i.e. username). The `secureProperties` is used to provide additional properties to the JDBC connection by taking them securely from a secure JCEKS file configured with [`hadoop.security.credential.provider.path`](https://hadoop.apache.org/docs/current/hadoop-project-dist/hadoop-common/CredentialProviderAPI.html). First value in the Map is the key of the parameter in the JCEKS file and the second parameter is the key of the parameter you want in the JDBC connection.
+The constructor also takes an optional Java `Properties` object as `properties` and an optional `Map[String, String]` object as `secureProperties`. The `properties` object is passed to the JDBC connection to provide extra connection parameters (i.e. username). The `secureProperties` is used to provide additional properties to the JDBC connection by taking them securely from a secure JCEKS file configured with [`hadoop.security.credential.provider.path`](https://hadoop.apache.org/docs/current/hadoop-project-dist/hadoop-common/CredentialProviderAPI.html). The first value in the Map is the key of the parameter in the JCEKS file and the second parameter is the key of the parameter you want in the JDBC connection.
+
+For example, to connect to an Impala service at address `test.host:21050` with database `test_db`, with SSL enabled and username and password stored as `test.username` and `test.password` stored in a JCEKS file you would construct an Imapala JDBC connector as:
+```scala
+val prop = new Properties()
+properties.setProperty("ssl", "true")
+
+ImpalaJDBCConnector(sparkSession,
+                    "jdbc:hive2://test.host:21050/test_db",
+                    properties = prop,
+                    secureProperties = Map("test.username" -> "user", "test.password" -> "password"))
+```
 
 Creating connectors, allowing for updatable tables and force recreate flag.
