@@ -37,7 +37,7 @@ The commit action has the following definition:
   def commit(commitName: String, partitions: Seq[String] = Seq.empty, repartition: Boolean = true, cacheLabels: Boolean = true)(labels: String*): this.type
 ```
 
-The action takes a commit name that identifies the group all the labels will be added to, an optional list of partitions to partition the output by, and optional repartition flag again used during the writing of the output, an optional cache labels boolean that provides a hint during to cache the underlying label on the flow (see [Cache as Parquet Action](Actions#cache-as-parquet-action)), and a list of labels to add to this commit group.
+The action takes a commit name that identifies the group all the labels will be added to, an optional list of columns to partition the output by, and optional repartition flag again used during the writing of the output, an optional cache labels boolean that provides a hint during to cache the underlying label on the flow (see [Cache as Parquet Action](Actions#cache-as-parquet-action)), and a list of labels to add to this commit group.
 
 For example, to commit `table1` and `table2` as a group and to commit `table2` and `table3` as a different group in the same flow you would call the following actions:
 ```scala
