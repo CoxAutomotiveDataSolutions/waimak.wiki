@@ -126,7 +126,7 @@ flow.commit("commit1")("table1", "table2")
 ```
 
 ## Forcing action dependencies with Tag and Tag Dependency
-Dependencies between actions are by default calculated as a result of output and input labels. For example, given action `a` that outputs `table1` and action `b` that takes as input `table1` and as output `table2`, then `b` becomes dependent on `a`: `[a] -> table1 -> [b] -> table2`.  This means `a` must be executed before `b` can be executed, and Waimak will ensure the actions are executed in this way.
+Dependencies between actions are by default calculated as a result of output and input labels. For example, given action `a` that outputs `table1` and action `b` that takes as input `table1` and as output `table2`, then `b` becomes dependent on `a`: `[a] -> table1 -> [b] -> table2`.  This means `a` must be executed before `b` can be executed, and Waimak will ensure the actions are executed in this order.
 
 In some situations it is necessary to ensure one action runs after another action even though there is no dependency introduced with labels. For example, given a flow that writes Parquet files and then reads them back in the same flow, the following code may fail as there is no guarantee the write action will complete before the read action is started:
 ```scala
