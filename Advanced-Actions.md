@@ -145,7 +145,7 @@ flow.tag("write_table1")(
     )
 ```
 
-In the above example, the `tag` action is used to mark a subflow with the `write_table1` tag. All actions within this subflow will be marked with the that tag. Tag blocks can be nested and actions will be tagged with all the tags for which the action is currently inside.
+In the above example, the `tag` action is used to mark a subflow with the `write_table1` tag. All actions within this subflow will be marked with the `write_table1` tag. Tag blocks can be nested and actions will be tagged with all the tags for which the action is currently inside.
 
 The `tagDependency` action is then used to mark a subflow as dependent on a given tag. This means that all the actions within this tag dependency block are dependent on the provided tag and must wait for all actions marked with the provided tag to finish before any of them can be executed.
 
