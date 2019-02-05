@@ -108,7 +108,7 @@ As snapshot folders are append-only, the number of folders and therefore volume 
 type CleanUpStrategy[T] = (TableName, InputSnapshots[T]) => SnapshotsToDelete[T]
 ```
 
-It is a little involved to implement a cleanup strategy, therefore the `withDateBasedSnapshotCleanup` function is available to use a predefined strategy. Given you have written your snapshots with a consistent timestamp format, this strategy will keep a configurable number of the most recent snapshot folders. This function takes a snapshot folder prefix (e.g. this will be `snapshot_folder` in the previous example), a snapshot timestamp format (a Java DateTime formatter pattern, e.g. this will be `yyyy_MM_dd_HH_mm_ss` in the above example),  and the number of snapshot folders to keep.
+It is a little involved to implement a cleanup strategy, therefore the `withDateBasedSnapshotCleanup` function is available to use as a predefined strategy. Given you have written your snapshots with a consistent timestamp format, this strategy will keep a configurable number of the most recent snapshot folders. This function takes a snapshot folder prefix (e.g. this will be `snapshot_folder` in the previous example), a snapshot timestamp format (a Java DateTime formatter pattern, e.g. this will be `yyyy_MM_dd_HH_mm_ss` in the above example),  and the number of snapshot folders to keep.
 
 Finally, you can provide a Metastore connection object to create table schemas in a Hadoop Metastore once the Parquet files have been written. See the [Hadoop Database Connectors](Hadoop-Database-Connectors) page for more information on creating connection objects.
 
