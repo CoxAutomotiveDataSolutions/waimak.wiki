@@ -33,7 +33,7 @@ You can import Waimak into your Maven project by adding the following dependency
 Waimak can also be imported into the interactive Spark Shell by providing the `--packages` option:
 
 ```plaintext
-spark-shell --packages "com.coxautodata:waimak-core_2.11:1.5.1"
+spark-shell --packages "com.coxautodata:waimak-core_2.11:2.0"
 ```
 
 ## Handling the Spark dependency
