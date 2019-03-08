@@ -598,6 +598,10 @@ table2: /output/table2
 ```
 
 **Writing partitioned Parquet files:**
+
+There are two ways to write out partitioned parquet files: one to set partition columns and another to repartition into a set number of partitions without columns.
+
+* The first is defined in the following way:
 ```scala
     /**
       * Writes out data set as parquet, can have partitioned columns.
@@ -621,6 +625,31 @@ The resulting folder structure would look like:
 ```
 table1: /output/table1/column1=.../
 ```
+
+* The second is defined in the following way:
+```scala
+    /**
+      * Writes out data set as parquet, repartitioned into a given number of partitions.
+      *
+      * @param label       - label whose data set will be written out
+      * @param repartition - repartition dataframe by a number of partitions
+      * @param basePath    - base path of the label, label will be added to it
+      * @return
+      */
+    def writePartitionedParquet(basePath: String, repartition: Int)(label: String): SparkDataFlow
+```
+
+The write partitioned Parquet action takes a base path to write a label into, an integer to set the number of partitions to repartition the dataset by before it is written, and a label to write.
+
+For example, to write label `table1` repartitioned into 3 partitions into folder `/output/` you would use the following action invocation:
+```scala
+flow.writePartitionedParquet("/output", 3)("table1")
+```
+The resulting folder structure would look like:
+```
+table1: /output/table1/
+```
+and would contain three parquet files.
 
 ### Generic Write Action
 There is a generic write action you can use to write labels when the provided more specific write actions do not fit your use case:
