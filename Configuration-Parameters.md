@@ -9,8 +9,10 @@ Property Name | Default | Meaning
 # Waimak Storage
 Property Name | Default | Meaning
 ------------- | ------- | -------
-`spark.waimak.storage.trashMaxAgeMs` | `86400000` | Maximum age of old region files kept in the .Trash folder after a compaction has happened
+`spark.waimak.storage.trashMaxAgeMs` | `86400000` | Maximum age of old region files kept in the `.Trash` folder after a compaction has happened
 `spark.waimak.storage.smallRegionRowThreshold` | `50000000` | The row number threshold to use for determining small regions to be compacted
-`spark.waimak.storage.hotCellsPerPartition` | `1000000` | Approximate maximum number of cells (numRows * numColumns) to be in each hot partition file. Adjust this to control output file size
-`spark.waimak.storage.coldCellsPerPartition` | `2500000` | Approximate maximum number of cells (numRows * numColumns) to be in each cold partition file. Adjust this to control output file size
-`spark.waimak.storage.recompactAll` | `false` | Whether to recompact all regions regardless of size (i.e. ignore `spark.waimak.storage.smallRegionRowThreshold`)
+`spark.waimak.storage.compactionPartitionerImplementation` | `com.coxautodata.waimak.storage.TotalBytesPartitioner` | The class name of the compaction partitioner implementation to use. This object dictates how many partitions should be generated in each region during compaction. An alternative implementation to the default is also available to use: `com.coxautodata.waimak.storage.TotalCellsPartitioner`
+`spark.waimak.storage.bytesPerPartition` | `250000000` | Approximate maximum number of bytes to be in each partition file. Adjust this to control output file size. Use with the `TotalBytesPartitioner`
+`spark.waimak.storage.maxRecordsToSample` | `1000` | Maximum records to when calculating the number of bytes in a partition. Use -1 for no sampling. Use with the `TotalBytesPartitioner`
+`spark.waimak.storage.cellsPerPartition` | `2500000` | Approximate maximum number of cells (numRows * numColumns) to be in each partition file. Adjust this to control output file size. Use with the `TotalCellsPartitioner`
+`spark.waimak.storage.recompactAll` | `false` | Whether to recompact all regions regardless of size (i.e. ignore `spark.waimak.storage.smallRegionRowThreshold` and compaction window check)
