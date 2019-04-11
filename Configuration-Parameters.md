@@ -7,6 +7,7 @@ Property Name | Default | Meaning
 `spark.waimak.fs.defaultFS` | Value of `fs.defaultFS` in `core-site.xml` | Set the URI of the FileSystem object on a Waimak flow. This URI must match and is used by all staged writes on the flow (i.e. [`ParquetDataCommitter`](Advanced-Actions#committing-groups-with-push) and the [Cache as Parquet action](Actions#cache-as-parquet-action)), including writes to temporary directories, as well as by the [`HadoopDBConnector` objects](Hadoop-Database-Connectors).
 <code>spark.waimak.dataflow.cacheReusedCommittedLabels</code> | `true` | Whether to requested the committers to cache the underlying labels on the flow before writing them out (see [Creating commit groups with Commit](Advanced-Actions#creating-commit-groups-with-commit) and the [Cache as Parquet action](Actions#cache-as-parquet-action))
 <code>spark.waimak.metastore.forceRecreateTables</code> | `false` | Force recreate (drop+create) of all tables submitted through connector objects. This should be done in case of underlying schema changes to data files.
+`spark.waimak.dataflow.removeTempAfterExecution` | `true` | Whether the clean up the temporary folder (if given) used during flow execution after execution has finished. In all cases, the directory will not be deleted if flow execution fails.
 
 # Waimak Storage
 Property Name | Default | Meaning
