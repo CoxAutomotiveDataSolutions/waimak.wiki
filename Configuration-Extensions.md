@@ -16,7 +16,7 @@ This extension is useful if you would like to test caching various labels for pe
 
 The extension lets you cache specific labels:
 ```
-spark.waimak.dataflow.extensions.cacheasparquet.cacheLabels=label1,label2
+spark.waimak.dataflow.extensions.cacheasparquet.cacheLabels=table1,table2
 ```
 
 Or cache all labels on the flow (use carefully!):
@@ -24,9 +24,12 @@ Or cache all labels on the flow (use carefully!):
 spark.waimak.dataflow.extensions.cacheasparquet.cacheAll=true
 ```
 
-Check conf param reused
+By default, a cache-as-Parquet action will only cache a label if it is used an input to more than one action (see `spark.waimak.dataflow.cacheOnlyReusedLabels` parameter in [Configuration Parameters](Configuration-Parameters#waimak-core)).
 
-all together example
-
+Putting it all together, to cache labels `table1` and `table2` you would configure the following:
+```
+spark.waimak.dataflow.extensions=cacheasparquet
+spark.waimak.dataflow.extensions.cacheasparquet.cacheLabels=table1,table2
+```
 
 # Deequ extension
