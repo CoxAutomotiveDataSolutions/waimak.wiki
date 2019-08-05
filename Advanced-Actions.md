@@ -8,10 +8,7 @@
 - [Waimak Storage](#waimak-storage)
 
 # Waimak Core
-The following actions are provided by `waimak-core` and can be imported with:
-```scala
-import com.coxautodata.waimak.dataflow.spark.SparkActions._
-```
+The following actions are provided by `waimak-core` and will be available on a flow by default.
 
 ## Committing labels with Commit and Push
 When running a complex data pipeline with multiple outputs you often only want to commit the outputs if all outputs were successful, preventing a partial or incomplete write. The Commit and Push actions are a way to solve this problem by creating a dependency on all labels grouped in a commit block using [Tags](#forcing-action-dependencies-with-tag-and-tag-dependency).
