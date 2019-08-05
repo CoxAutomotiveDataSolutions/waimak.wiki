@@ -143,9 +143,8 @@ val writeUniqueCustomerIdsFlow = emptyFlow
                                   .transform("customer")("unique_customer_ids")(df => df.select('id).distinct)
                                   .writeParquet("/output")("unique_customer_ids")                 
 
-// Create an executor and execute the flow
-val executor = Waimak.sparkExecutor()
-executor.execute(writeUniqueCustomerIdsFlow)
+// Execute the flow
+writeUniqueCustomerIdsFlow.execute()
 ```
 
 # Where To Go Next
