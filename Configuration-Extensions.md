@@ -43,9 +43,9 @@ The Deequ configuration extension provides a set of convenience configurations f
 The Deequ extension can be enabled using the following configuration value: `spark.waimak.dataflow.extensions=deequ`. To configure the extension you must configure both the alerters you wish to trigger when data quality checks fail and the checks themselves.
 
 ## Alerts
-Alerters are invoked when a data quality check fails. They can be configured to alert at both warning and critical thresholds depending on how a check is configured.
+Alerters are invoked when a data quality check fails. They can be configured to alert at both _warning_ and _critical_ thresholds depending on how a check is configured.
 
-In the configuration extension, multiple alerters can be configure to alert at different and overlapping thresholds. The alerters will be invoked in the order they are configured. For example, you can have warning alerts to only alert via email, but have critical alerts to alert via email and then throw an exception. Each check will get the same alerter configuration, and you must use the Deequ actions directly if your use-case requires each data check to have a different alerter configurations.
+In the configuration extension, multiple alerters can be configure to alert at different and overlapping thresholds. The alerters will be invoked in the order they are configured. For example, you can have warning alerts to only alert via email, but have critical alerts to alert via email and then throw an exception. Each check will get the same alerter configuration, and you must use the Deequ actions directly if your use-case requires each data check to have a different alerter configuration.
 
 By default, there are three prepackaged alerters however they are loaded via `ServiceLoader` so you can provide your own:
 * Exception alerter simply throws an exception in the application when invoked
