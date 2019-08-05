@@ -110,13 +110,18 @@ The data referenced by the labels is also immutable hence every transformation w
 ## Executing a Flow
 Once you have finished constructing your Waimak flow you can execute the flow using an Executor. The Executor will analyse the flow passed to it and execute the underlying Spark transformations and actions. The Executor manages all the dependencies between labels, ensures all actions are executed in the correct order and will try to execute independent actions in parallel.
 
-To execute a flow you must construct an executor object and pass in the flow to the execute method:
+To execute a flow with a specific executor you must construct an executor object and pass in the flow to the execute method:
 
 ```scala
 import com.coxautodata.waimak.dataflow.Waimak
 
 val executor = Waimak.sparkExecutor()
 executor.execute(writeUniqueCustomerIdsFlow)
+```
+
+However, by default flows will already include an executor and can therefore be executed in the following simplified way:
+```scala
+writeUniqueCustomerIdsFlow.execute()
 ```
 
 The executors can be configured and tuned for an application, however the default executor configuration is typically fine for most use cases. Executor configuration and tuning is covered in the [Executor](Executors) page.
