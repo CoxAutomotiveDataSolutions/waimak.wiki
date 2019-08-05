@@ -64,11 +64,40 @@ Each alerter may also need additional configuration.
 This alerter simply throws an exception with the check message when triggered and requires no additional configuration.
 
 ### Slack alerter
-This alerter sends an alert message to a Slack channel.
+This alerter sends an alert message to a Slack channel using a configured [webhook token](https://api.slack.com/incoming-webhooks#create_a_webhook) (everything after `https://hooks.slack.com/services/`).
 
+You can set the token using the `spark.waimak.dataquality.alerters.slack.token` configuration parameter.
 
+For example, to alert at warning level to Slack you would configure the following:
+```
+spark.waimak.dataquality.alerters=slack
+spark.waimak.dataquality.alerters.slack.alertOn=warning
+spark.waimak.dataquality.alerters.slack.token=*************
+```
 
 ### Email alerter
+The email alerter will send an alert one or more email addresses, and takes the following configuration settings:
+
+| Parameter                                        | Default | Required | Purpose                                                         |
+|--------------------------------------------------|---------|----------|-----------------------------------------------------------------|
+| `spark.waimak.dataquality.alerters.email.to`       | Empty   | No       | Comma-separated list of 'to' destination addresses              |
+| `spark.waimak.dataquality.alerters.email.cc`       | Empty   | No       | Comma-separated list of 'cc' destination addresses              |
+| `spark.waimak.dataquality.alerters.email.bcc`      | Empty   | No       | Comma-separated list of 'bcc' destination addresses             |
+| `spark.waimak.dataquality.alerters.email.from`     | None    | No       | From address in email message                                   |
+| `spark.waimak.dataquality.alerters.email.host`     | N/A     | Yes      | Hostname/address of email server                                |
+| `spark.waimak.dataquality.alerters.email.port`     | 25      | No       | Port of email server                                            |
+| `spark.waimak.dataquality.alerters.email.auth`     | False   | No       | Whether to use authentication to email server                   |
+| `spark.waimak.dataquality.alerters.email.starttls` | True    | No       | Whether to enable starttls when communicating with email server |
+| `spark.waimak.dataquality.alerters.email.user`     | None    | No       | Username to use if authentication enabled                       |
+| `spark.waimak.dataquality.alerters.email.pass`     | None    | No       | Password to use if authentication enabled                       |
+
+For example, to configure alerts to go via email at critical level to the email server `smtp.example.com` to `user@example.com` you would configure the following:
+```
+spark.waimak.dataquality.alerters=email
+spark.waimak.dataquality.alerters.email.alertOn=critical
+spark.waimak.dataquality.alerters.email.to=user@example.com
+spark.waimak.dataquality.alerters.email.host=smtp.example.com
+```
 
 ## Checks
 
