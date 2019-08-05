@@ -24,7 +24,7 @@ Or cache all labels on the flow (use carefully!):
 spark.waimak.dataflow.extensions.cacheasparquet.cacheAll=true
 ```
 
-By default, a cache-as-Parquet action will only cache a label if it is used an input to more than one action (see `spark.waimak.dataflow.cacheOnlyReusedLabels` parameter in [Configuration Parameters](Configuration-Parameters#waimak-core)).
+By default, a cache-as-Parquet action will only cache a label if it is used as input to more than one action (see `spark.waimak.dataflow.cacheOnlyReusedLabels` parameter in [Configuration Parameters](Configuration-Parameters#waimak-core)).
 
 Putting it all together, to cache labels `table1` and `table2` you would configure the following:
 ```
