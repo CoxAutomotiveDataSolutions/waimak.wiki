@@ -130,18 +130,79 @@ spark.waimak.dataquality.deequ.labels.label2.uniquenessCheck.columns=col1
 
 There are currently four built-in checks you can use via the configuration extension:
 * [Completeness Check](#completeness-check) for monitoring null values in records
-* [Uniqueness Check](#uniqueness-check) for monitoring the uniqueness of values in a column
+* [Uniqueness Check](#uniqueness-check) for monitoring the uniqueness of values in a column or set of columns
 * [Latest Timestamp Check](#latest-timestamp-check) for monitoring the latest timestamp in a column
 * [Generic SQL Check](#generic-sql-check) for building checks from any valid Spark SQL expression
 
 **These pre-built checks only scratch the surface of the functionality available in Deequ, and you can leverage the full power of Deequ by using the [Deequ actions](data-quality#deequ) directly.**
 
 ### Completeness Check
+The completeness check allows you to verify that a column or columns meet a given threshold of completeness (or non-nullness).
+
+The check takes the following configuration:
+
+| Parameter                                                                              | Default | Required | Purpose                                                                                        |
+|----------------------------------------------------------------------------------------|---------|----------|------------------------------------------------------------------------------------------------|
+| `spark.waimak.dataquality.deequ.labels.${labelName}.completenessCheck.columns`           | N/A     | Yes      | List of columns to run the check on for this label                                             |
+| `spark.waimak.dataquality.deequ.labels.${labelName}.completenessCheck.warningThreshold`  | None    | No       | A threshold fraction (e.g. 0.8) of completeness under which a warning alert will be generated  |
+| `spark.waimak.dataquality.deequ.labels.${labelName}.completenessCheck.criticalThreshold` | None    | No       | A threshold fraction (e.g. 0.6) of completeness under which a critical alert will be generated |
+
+You must use the Deequ actions directly if you need to set different thresholds for columns within a label.
 
 ### Uniqueness Check
+The uniqueness check allows you to verify that a column or set of combined columns provide a unique value. You can also set a threshold of uniqueness that must be satisfied.
+
+The check takes the following configuration:
+
+| Parameter                                                                              | Default | Required | Purpose                                                                                        |
+|----------------------------------------------------------------------------------------|---------|----------|------------------------------------------------------------------------------------------------|
+| `spark.waimak.dataquality.deequ.labels.${labelName}.uniquenessCheck.columns`           | N/A     | Yes      | List of columns to consider when testing uniqueness. If multiple columns are given, the uniqueness of the combination of those columns is tested |
+| `spark.waimak.dataquality.deequ.labels.${labelName}.uniquenessCheck.warningThreshold`  | 1.0    | No       | A threshold fraction (e.g. 0.8) of uniqueness under which a warning alert will be generated  |
+| `spark.waimak.dataquality.deequ.labels.${labelName}.uniquenessCheck.criticalThreshold` | None    | No       | A threshold fraction (e.g. 0.6) of uniqueness under which a critical alert will be generated |
+
+You must use the Deequ actions directly if you need to set multiple uniqueness checks for a given label.
 
 ### Latest Timestamp Check
+The timestamp check allows you to verify that the most recent value in a timestamp column is withing a configurable number of hours of now.
+
+The check takes the following configuration:
+
+| Parameter                                                                              | Default | Required | Purpose                                                                                        |
+|----------------------------------------------------------------------------------------|---------|----------|------------------------------------------------------------------------------------------------|
+| `spark.waimak.dataquality.deequ.labels.${labelName}.recentTimestampCheck.column`           | N/A     | Yes      | A timestamp column used in the timestamp check |
+| `spark.waimak.dataquality.deequ.labels.${labelName}.recentTimestampCheck.hoursToLookBack`  | 6    | No       | An integer number of hours in which the latest timestamp in ${column} must be within from now |
+| `spark.waimak.dataquality.deequ.labels.${labelName}.recentTimestampCheck.alertLevel` | "warning"    | No       | The alert level raised if the check fails |
+| `spark.waimak.dataquality.deequ.labels.${labelName}.recentTimestampCheck.nowOverride` | Current date time    | No       | An optional override parameter that allows you to set the value of 'now', which by default will be the current time on the machine. Must be of format `yyyy-[m]m-[d]d hh:mm:ss[.f...]` |
+
+You must use the Deequ actions directly if you need to set multiple timestamp checks for a given label.
 
 ### Generic SQL Check
+The generic SQL check allows you to write generic assertions in Spark SQL syntax. If a given assertion fails (returns false) then an alert is generated.
+
+| Parameter                                                                              | Default | Required | Purpose                                                                                        |
+|----------------------------------------------------------------------------------------|---------|----------|------------------------------------------------------------------------------------------------|
+| `spark.waimak.dataquality.deequ.labels.${labelName}.genericSQLCheck.warningChecks`           | None     | No      | The list of asserts that will generate alerts at warning threshold if any fail |
+| `spark.waimak.dataquality.deequ.labels.${labelName}.genericSQLCheck.criticalChecks`           | None     | No      | The list of asserts that will generate alerts at critical threshold if any fail |
+
+For example, to assert that all values within the column `my_column` are greater than 5 you would do the following:
+```
+spark.waimak.dataquality.deequ.labels.label1.genericSQLCheck.warningChecks=my_column > 5
+```
 
 ## Example
+Putting this all together, the configuration for a set of checks may look like:
+```
+spark.waimak.dataquality.alerters=slack,exception
+spark.waimak.dataquality.alerters.slack.alertOn=warning,critical
+spark.waimak.dataquality.alerters.exception.alertOn=critical
+spark.waimak.dataquality.alerters.slack.token=***********
+spark.waimak.dataquality.deequ.labelsToMonitor=label1,label2
+spark.waimak.dataquality.deequ.labels.label1.checks=completenessCheck,recentTimestampCheck
+spark.waimak.dataquality.deequ.labels.label2.checks=uniquenessCheck,genericSQLCheck
+spark.waimak.dataquality.deequ.labels.label1.completenessCheck.columns=col1
+spark.waimak.dataquality.deequ.labels.label1.completenessCheck.warningThreshold=0.8
+spark.waimak.dataquality.deequ.labels.label1.recentTimestampCheck.column=col2
+spark.waimak.dataquality.deequ.labels.label1.recentTimestampCheck.hoursToLookBack=12
+spark.waimak.dataquality.deequ.labels.label2.uniquenessCheck.columns=col1
+spark.waimak.dataquality.deequ.labels.label2.genericSQLCheck.criticalChecks=col3 != 'bad value'
+```
