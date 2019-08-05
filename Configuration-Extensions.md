@@ -63,6 +63,12 @@ Each alerter may also need additional configuration.
 ### Exception alerter
 This alerter simply throws an exception with the check message when triggered and requires no additional configuration.
 
+For example, to throw an exception when critical alerts occur you would configure the following:
+```
+spark.waimak.dataquality.alerters=exception
+spark.waimak.dataquality.alerters.exception.alertOn=critical
+```
+
 ### Slack alerter
 This alerter sends an alert message to a Slack channel using a configured [webhook token](https://api.slack.com/incoming-webhooks#create_a_webhook) (everything after `https://hooks.slack.com/services/`).
 
@@ -100,6 +106,35 @@ spark.waimak.dataquality.alerters.email.host=smtp.example.com
 ```
 
 ## Checks
+Checks are used to configure which data quality checks are actually performed against labels. The checks on each label are configured separately, and each label can have multiple checks.
+
+To add checks to labels, you first configure the list of labels to run checks against:
+```
+spark.waimak.dataquality.deequ.labelsToMonitor=label1,label2
+```
+
+Then configure the list of checks to run against each label:
+```
+spark.waimak.dataquality.deequ.labels.label1.checks=completenessCheck
+spark.waimak.dataquality.deequ.labels.label2.checks=completenessCheck,uniquenessCheck
+```
+
+Then configure each check for each label:
+```
+spark.waimak.dataquality.deequ.labels.label1.completenessCheck.columns=col1
+spark.waimak.dataquality.deequ.labels.label1.completenessCheck.warningThreshold=0.8
+spark.waimak.dataquality.deequ.labels.label2.completenessCheck.columns=col2
+spark.waimak.dataquality.deequ.labels.label2.completenessCheck.warningThreshold=0.9
+spark.waimak.dataquality.deequ.labels.label2.uniquenessCheck.columns=col1
+```
+
+There are currently four built-in checks you can use via the configuration extension:
+* [Completeness Check](#completeness-check) for monitoring null values in records
+* [Uniqueness Check](#uniqueness-check) for monitoring the uniqueness of values in a column
+* [Latest Timestamp Check](#latest-timestamp-check) for monitoring the latest timestamp in a column
+* [Generic SQL Check](#generic-sql-check) for building checks from any valid Spark SQL expression
+
+**These pre-built checks only scratch the surface of the functionality available in Deequ, and you can leverage the full power of Deequ by using the [Deequ actions](data-quality#deequ) directly.**
 
 ### Completeness Check
 
