@@ -33,3 +33,40 @@ spark.waimak.dataflow.extensions.cacheasparquet.cacheLabels=table1,table2
 ```
 
 # Deequ extension
+The Deequ configuration extension provides a set of convenience configurations for adding data quality monitoring to labels on a Waimak flow using [Deequ actions](data-quality#deequ) underneath. The extension provides only a subset of the functionality available through the [Deequ actions](data-quality#deequ) directly, but abstracts away much of the complexity required when using the Deequ actions.
+
+**If you require more complex functionality than the extension provides then you should use the Deequ actions directly.**
+
+## Overview
+*Before reading this page, it might be useful to read the [Data Quality](data-quality) page*.
+
+The Deequ extension can be enabled using the following configuration value: `spark.waimak.dataflow.extensions=deequ`. To configure the extension you must configure both the alerters you wish to trigger when data quality checks fail and the checks themselves.
+
+## Alerts
+Alerters are invoked when a data quality check fails. They can be configured to alert at both warning and critical thresholds depending on how a check is configured.
+
+In the configuration extension, multiple alerters can be configure to alert at different and overlapping thresholds. The alerters will be invoked in the order they are configured. For example, you can have warning alerts to only alert via email, but have critical alerts to alert via email and then throw an exception. Each check will get the same alerter configuration, and you must use the Deequ actions directly if your use-case requires each data check to have a different alerter configurations.
+
+By default, there are three prepackaged alerters however they are loaded via `ServiceLoader` so you can provide your own:
+* Exception alerter simply throws an exception in the application when invoked
+* Slack alerter will send a message to a Slack channel using a supplied token
+* Email alerter will send a message to one or more email addresses using the supplied SMTP configuration
+
+
+### Exception alerter
+
+### Slack alerter
+
+### Email alerter
+
+## Checks
+
+### Completeness Check
+
+### Uniqueness Check
+
+### Latest Timestamp Check
+
+### Generic SQL Check
+
+## Example
