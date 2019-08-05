@@ -12,21 +12,21 @@ Each extension then requires it's own configuration.
 # Cache As Parquet extension
 The `cacheasparquet` extension provides a simple way of requesting Waimak to cache specific or all labels on the flow. Underneath, Waimak will call the `cacheAsParquet` actions explicitly just before a flow is executes.
 
-This extension is useful if you would like to test caching various labels for performance purposes without having to change your flow and recompile every time.
+This extension is useful if you would like to test caching various labels for performance purposes without having to change your flow and recompile.
 
-Specific labels
+The extension lets you cache specific labels:
+```
+spark.waimak.dataflow.extensions.cacheasparquet.cacheLabels=label1,label2
+```
 
-All
+Or cache all labels on the flow (use carefully!):
+```
+spark.waimak.dataflow.extensions.cacheasparquet.cacheAll=true
+```
 
 Check conf param reused
 
-```
-//Enable extension
-spark.conf.set("spark.waimak.dataflow.extensions", cacheasparquet)
-//Set labels to cache
-spark.conf.set("spark.waimak.dataflow.extensions.cacheasparquet.cacheLabels", "purchases")
-//Or cache all
-spark.conf.set("spark.waimak.dataflow.extensions.cacheasparquet.cacheAll", true)
-```
+all together example
+
 
 # Deequ extension
