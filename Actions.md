@@ -2,10 +2,7 @@ Waimak comes with a large set of predefined actions to help build complex Spark 
 
 You can find more complex and advance-use actions on the [Advanced Actions](Advanced-Actions) page.
 
-All of the actions on this page will be present on a `SparkDataFlow` object after using the following import:
-```scala
-import com.coxautodata.waimak.dataflow.spark.SparkActions._
-```
+All of the actions on this page will be present on a `SparkDataFlow` object by default. 
 
 ### Contents
 - [Action Concepts](#action-concepts)
@@ -35,6 +32,7 @@ import com.coxautodata.waimak.dataflow.spark.SparkActions._
     + [Writing Hive Tables](#writing-hive-tables)
     + [Writing CSVs](#writing-csvs)
     + [Writing Parquet Files](#writing-parquet-files)
+    + [Writing Named Files](#writing-named-files)
     + [Generic Write Action](#generic-write-action)
 
 # Action Concepts
@@ -650,6 +648,52 @@ The resulting folder structure would look like:
 table1: /output/table1/
 ```
 and would contain three parquet files.
+
+### Writing Named Files
+In all of the write actions above the resulting files will be produced with a Spark-specific file name (e.g. `part-00000-33b48309-0442-4e86-870f-f3070268107f-c000.snappy.parquet`).
+
+However, you can use the `writeAsNamedFiles` action to control the output filename of the produced files.
+
+The `writeAsNamedFiles` action is defined as:
+
+```scala
+    /**
+      * Write a file or files with a specific filename to a folder.
+      * Allows you to control the final output filename without the Spark-generated part UUIDs.
+      * Filename will be `$filenamePrefix.extension` if number of files is 1, otherwise
+      * `$filenamePrefix.$fileNumber.extension` where file number is incremental and zero-padded.
+      *
+      * @param label          Label to write
+      * @param basePath       Base path to write to
+      * @param numberOfFiles  Number of files to generate
+      * @param filenamePrefix Prefix of name of the file up to the filenumber and extension
+      * @param format         Format to write (e.g. parquet, csv)
+      *                       Default: parquet
+      * @param options        Options to pass to the [[DataFrameWriter]]
+      *                       Default: Empty map
+      */
+    def writeAsNamedFiles(label: String, basePath: String, numberOfFiles: Int, filenamePrefix: String, format: String = "parquet", options: Map[String, String] = Map.empty): SparkDataFlow
+```
+
+It takes a label to generate files for, a path in which the files will be written, the number of files to produce (label will be repartitioned by this value), a filename prefix which is the prefix before the file number and extension, an optional format which by default is "parquet", and an optional map of options passed to the `DataFrameWriter`.
+
+The files will be produced with a name of `$filenamePrefix.extension` if only one file is generated, or `$filenamePrefix.$fileNumber.extension` where `$fileNumber` is sequential if multiple files are generated. The extension will include both the file output format and any compression extension if compression was used (e.g. `.snappy.parquet` or `.csv.gz`).
+
+For example, to generate a single parquet file called `result` from label `table1` into the folder `/output` you would use the following action invocation:
+```scala
+flow.writeAsNamedFiles("table1", "/output", 1, "result")
+```
+Which would produce the file `/output/result.parquet` or `/output/result.snappy.parquet` depending on whether compression was enabled.
+
+To generate two compressed CSV files with headers called `result` from label `table1` into folder `/output` you would use the following action invocation:
+```scala
+flow.writeAsNamedFiles("table1", "/output", 2, "result", "csv", Map("header" -> "true", "compression" -> "gzip"))
+```
+Which would produce the following files:
+```
+/output/result.1.csv.gz
+/output/result.2.csv.gz
+```
 
 ### Generic Write Action
 There is a generic write action you can use to write labels when the provided more specific write actions do not fit your use case:
