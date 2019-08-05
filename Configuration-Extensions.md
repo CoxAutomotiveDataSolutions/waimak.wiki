@@ -192,6 +192,7 @@ spark.waimak.dataquality.deequ.labels.label1.genericSQLCheck.warningChecks=my_co
 ## Example
 Putting this all together, the configuration for a set of checks may look like:
 ```
+spark.waimak.dataflow.extensions=deequ
 spark.waimak.dataquality.alerters=slack,exception
 spark.waimak.dataquality.alerters.slack.alertOn=warning,critical
 spark.waimak.dataquality.alerters.exception.alertOn=critical
