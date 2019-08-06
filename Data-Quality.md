@@ -213,7 +213,7 @@ The Deequ actions take alerters to handle alerts, and their configuration is des
 Finally, the Deequ dependency in Waimak is marked as provided so you must provide the Deequ dependency when using Deequ in your project.
 
 ## Deequ Actions
-This section explains the Deequ actions available to use within Waimak. It is broken into actions that add checks and actions that specify a metrics repository for Deequ to use.
+This section explains the Deequ actions available to use within Waimak. It is divided into actions that add checks and actions that specify a metrics repository for Deequ to use.
 
 **This wiki does not explain how to write checks in Deequ therefore you should consult the [Deequ documentation](https://github.com/awslabs/deequ) for how to capture your data quality assertions as Deequ checks.**
 
@@ -224,6 +224,8 @@ There are three Deequ actions to add checks:
 * `addDeequValidationWithMetrics` for adding any `VerificationRunBuilderWithRepository` state change (for adding checks that require metrics/adding anomaly checks)
 
 All checks added onto labels are additive, meaning that you can add multiple checks to the same label across multiple actions and all checks will be run.
+
+**Note:** Deequ only has two levels of alert importance: Warning and Error. These correspond to the Waimak data quality Warning and Critical alert importances respectively.
 
 **`addDeequCheck`:**
 
