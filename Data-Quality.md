@@ -5,10 +5,10 @@ The general data quality functionality is described in [Data Quality Core](#data
 ### Contents
 Contents here
 
-# Overview
-Describe data quality in general
 # Data Quality Core
+Describe data quality in general
 Alerters, mention possible to not use deequ, not recommended
+
 # Deequ
 Link to deequ
 Describe actions, example of checks, metrics repo
