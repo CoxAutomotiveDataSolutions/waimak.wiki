@@ -23,12 +23,13 @@ In the case of **data quality checks**, you should aim to use the Deequ checks w
 ### Email
 
 ### Custom
+mention service?
 
 ## Generic Actions
 Use deequ, possible to write your own checks as last resort
 
 # Deequ
-Link to deequ, mention configuration extension for simplified version, mention alerters above
+Link to deequ, mention configuration extension for simplified version, mention alerters above, provided
 
 ## Deequ Actions
 
