@@ -9,6 +9,21 @@ spark.waimak.dataflow.extensions=cacheasparquet,deequ
 
 Each extension then requires it's own configuration.
 
+- [Cache As Parquet extension](#cache-as-parquet-extension)
+- [Deequ extension](#deequ-extension)
+  * [Overview](#overview)
+  * [Alerters](#alerters)
+    + [Exception alerter](#exception-alerter)
+    + [Slack alerter](#slack-alerter)
+    + [Email alerter](#email-alerter)
+  * [Checks](#checks)
+    + [Completeness Check](#completeness-check)
+    + [Uniqueness Check](#uniqueness-check)
+    + [Latest Timestamp Check](#latest-timestamp-check)
+    + [Generic SQL Check](#generic-sql-check)
+  * [Metrics storage](#metrics-storage)
+  * [Example](#example)
+
 # Cache As Parquet extension
 The `cacheasparquet` extension provides a simple way of requesting Waimak to cache specific or all labels on the flow. Underneath, Waimak will call the `cacheAsParquet` actions explicitly just before a flow is executed.
 
@@ -188,6 +203,15 @@ For example, to assert that all values within the column `my_column` are greater
 ```
 spark.waimak.dataquality.deequ.labels.label1.genericSQLCheck.warningChecks=my_column > 5
 ```
+## Metrics storage
+You can also request Deequ to store the metrics (both passing and failing) every time they are run in a Metrics repository. This is useful if you need a historic view of metric thresholds over time.
+
+To do this, you can set the following parameter:
+```
+spark.waimak.dataquality.deequ.metricsStoragePath=hdfs:///path/to/folder
+```
+
+The path must be a valid File System URI, and the folder must only be used to store metrics for this specific flow.
 
 ## Example
 Putting this all together, the configuration for a set of checks may look like:
