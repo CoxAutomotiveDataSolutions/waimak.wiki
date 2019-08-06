@@ -422,4 +422,25 @@ flow
 ```
 
 ## Example
-Putting everything together, 
+Putting everything together, a complete set of checks may look like:
+```scala
+import com.coxautodata.waimak.dataflow.spark.dataquality._
+import com.coxautodata.waimak.dataflow.spark.dataquality.AlertImportance._
+import com.coxautodata.waimak.dataflow.spark.dataquality.deequ
+import com.amazon.deequ.analyzers.Completeness
+import com.amazon.deequ.anomalydetection.RateOfChangeStrategy
+import com.amazon.deequ.checks.{Check, CheckLevel}
+
+val exception = ExceptionQualityAlert(List(Critical))
+flow
+   .setDeequStorageLayerMetricsRepository("/output/metrics/")
+   .addDeequCheck("table1", 
+        Check(CheckLevel.Error, "error_checks")
+          .hasCompleteness("col1", completeness => completeness >= 0.6 && completeness < 0.8, Some("More than 40% of col1 values were null."))
+          .isUnique("col2", Some("col2 was not unique"))
+    )(exception)
+   .addDeequValidationWithMetrics("table1",
+        _.addAnomalyCheck(RateOfChangeStrategy(maxRateDecrease = Some(0.2)), Completeness("col1")),
+      exception
+    )
+```
