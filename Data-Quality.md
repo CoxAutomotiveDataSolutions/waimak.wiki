@@ -204,7 +204,7 @@ class SimpleDatasetCheck[T](metric: Dataset[_] => Dataset[T]
                             , alert: (Dataset[T], String) => Seq[DataQualityAlert]) extends DatasetCheck[T]
 ```
 # Deequ
-Link to deequ, mention configuration extension for simplified version, mention alerters above, provided
+Link to deequ, mention configuration extension for simplified version, mention alerters above, provided dependency
 
 ## Deequ Actions
 
