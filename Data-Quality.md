@@ -132,7 +132,32 @@ val email = EmailQualityAlert( emailSettings, List(Critical))
 ```
 
 ### Custom alerter
-mention service
+A custom alerter can be created by extending the `DataQualityAlertHandler` trait:
+```scala
+package com.coxautodata.waimak.dataflow.spark.dataquality
+trait DataQualityAlertHandler {
+
+  /**
+    * The alert importance levels for which this handler should alert.
+    * If this is empty, the handler will alert for all importance levels.
+    *
+    * @return the list of alert importance levels
+    */
+  def alertOn: List[AlertImportance]
+
+  /**
+    * Handle the given data quality alert
+    *
+    * @param alert the data quality alert
+    * @return Success() if the alert was successfully handled, Failure otherwise. If the handler intends for an exception
+    *         to be thrown, a Failure should be returned containing the exception. This will be thrown once all non-exception
+    *         alerts have been handled.
+    */
+  def handleAlert(alert: DataQualityAlert): Try[Unit]
+}
+```
+
+It is also possible to make your custom alerter available to the [Deequ Configuration Extension](Configuration-Extensions#deequ-extension) but this is more involved. You must create a service extending the `DataQualityAlertHandlerService` trait that will be loaded by the [ServiceLoader](https://docs.oracle.com/javase/7/docs/api/java/util/ServiceLoader.html) (i.e. your service must have a constructor with no arguments and be referenced in `META-INF/services/com.coxautodata.waimak.dataflow.spark.dataquality.DataQualityAlertHandlerService`).
 
 ## Generic Actions
 Use deequ, possible to write your own checks as last resort
