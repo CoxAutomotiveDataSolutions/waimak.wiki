@@ -16,14 +16,14 @@ In the case of **data quality checks**, you should aim to use the Deequ checks w
 
 ## Alerters
 
-### Exception
+### Exception alerter
 
-### Slack
+### Slack alerter
 
-### Email
+### Email alerter
 
-### Custom
-mention service?
+### Custom alerter
+mention service
 
 ## Generic Actions
 Use deequ, possible to write your own checks as last resort
