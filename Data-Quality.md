@@ -12,7 +12,7 @@ The core data quality functionality in Waimak provides:
 
 The **alerter functionality** is used throughout all data quality functionality in Waimak (e.g. in Deequ) and alerters are constructed in the same way whether you are using Deequ actions or data quality actions.
 
-In the case of * data quality checks, you should aim to use the Deequ checks where possible as it requires much less work to implement checks and is highly optimised. It is possible to write data quality checks without using Deequ, and this is briefly shown in the [Generic Actions](#generic-actions) section.
+In the case of **data quality checks**, you should aim to use the Deequ checks where possible as it requires much less work to implement checks and is highly optimised. It is possible to write data quality checks without using Deequ, and this is briefly shown in the [Generic Actions](#generic-actions) section.
 
 ## Alerters
 
