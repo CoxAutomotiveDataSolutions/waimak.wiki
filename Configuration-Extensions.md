@@ -18,6 +18,7 @@ Each extension then requires it's own configuration.
     + [Exception alerter](#exception-alerter)
     + [Slack alerter](#slack-alerter)
     + [Email alerter](#email-alerter)
+    + [Custom alerter](#custom-alerter)
   * [Checks](#checks)
     + [Completeness Check](#completeness-check)
     + [Uniqueness Check](#uniqueness-check)
@@ -121,6 +122,9 @@ spark.waimak.dataquality.alerters.email.alertOn=critical
 spark.waimak.dataquality.alerters.email.to=user@example.com
 spark.waimak.dataquality.alerters.email.host=smtp.example.com
 ```
+
+### Custom alerter
+It is possible to define your own alerter. See [Data Quality#Custom alerter](data-quality#custom-alerter) for how to do this.
 
 ## Checks
 Checks are used to configure which data quality checks are actually performed against labels. The checks on each label are configured separately, and each label can have multiple checks.
