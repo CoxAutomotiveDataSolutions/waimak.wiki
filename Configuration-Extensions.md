@@ -9,6 +9,8 @@ spark.waimak.dataflow.extensions=cacheasparquet,deequ
 
 Each extension then requires it's own configuration.
 
+### Contents
+
 - [Cache As Parquet extension](#cache-as-parquet-extension)
 - [Deequ extension](#deequ-extension)
   * [Overview](#overview)
