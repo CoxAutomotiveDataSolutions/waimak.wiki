@@ -218,7 +218,208 @@ This section explains the Deequ actions available to use within Waimak. It is br
 **This wiki does not explain how to write checks in Deequ therefore you should consult the [Deequ documentation](https://github.com/awslabs/deequ) for how to capture your data quality assertions as Deequ checks.**
 
 ### Add Checks
+There are three Deequ actions to add checks:
+* `addDeequCheck` for adding one or more `Check` objects
+* `addDeequValidation` for adding any `VerificationRunBuilder` state change (used by `addDeequCheck`)
+* `addDeequValidationWithMetrics` for adding any `VerificationRunBuilderWithRepository` state change (for adding checks that require metrics/adding anomaly checks)
+
+All checks added onto labels are additive, meaning that you can add multiple checks to the same label across multiple actions and all checks will be run.
+
+**`addDeequCheck`:**
+
+This action allows you to add Deequ `Check` objects onto a label.
+
+It is defined as:
+```scala
+    /**
+      * Adds Deequ Checks for a label
+      *
+      * @param label         the label to perform the validation for
+      * @param check         first Deequ Check to perform
+      * @param checks        additional Deequ checks to perform
+      * @param alertHandler  the alert handler to use for handling alerts for this check
+      * @param alertHandlers additional alert handlers to use
+      */
+    def addDeequCheck(label: String
+                      , check: Check
+                      , checks: Check*)
+                     (alertHandler: DataQualityAlertHandler,
+                      alertHandlers: DataQualityAlertHandler*): SparkDataFlow
+```
+
+The action takes a label to add checks on, one or more checks and one or more alert handlers.
+
+For example, to add a completeness and uniqueness check onto label `table1` and alert to an exception alerter you would do the following:
+```scala
+import com.coxautodata.waimak.dataflow.spark.dataquality._
+import com.coxautodata.waimak.dataflow.spark.dataquality.AlertImportance._
+import com.coxautodata.waimak.dataflow.spark.dataquality.deequ
+import com.amazon.deequ.checks.{Check, CheckLevel}
+
+val exception = ExceptionQualityAlert(List(Critical))
+flow
+   .addDeequCheck("table1", 
+        Check(CheckLevel.Error, "error_checks")
+          .hasCompleteness("col1", completeness => completeness >= 0.6 && completeness < 0.8, Some("More than 40% of col1 values were null."))
+          .isUnique("col2", Some("col2 was not unique"))
+    )(exception)
+```
+
+**`addDeequValidation`:**
+
+This action allows you to add any transformation to the `VerificationRunBuilder` state. The previous action uses this action by calling `VerificationRunBuilder.addChecks(..)` but this action also gives you access to other Deequ transformations such as `addRequiredAnalyzers`.
+
+It is defined as follows:
+```scala
+    /**
+      * Add Deequ validation for a given label (https://github.com/awslabs/deequ)
+      *
+      * @param label         the label to perform the validation for
+      * @param checks        the Deequ validation to perform e.g.
+      *                      `_.addCheck(
+      *                      Check(CheckLevel.Error, "unit testing my data")
+      *                      .hasSize(_ == 5) // we expect 5 rows
+      *                      .isComplete("id") // should never be NULL
+      *                      )`
+      * @param alertHandler  the alert handler to use for handling alerts for this check
+      * @param alertHandlers additional alert handlers to use
+      */
+    def addDeequValidation(label: String
+                           , checks: VerificationRunBuilder => VerificationRunBuilder
+                           , alertHandler: DataQualityAlertHandler,
+                           alertHandlers: DataQualityAlertHandler*): SparkDataFlow
+```
+
+The action takes a label to add checks on, a function that changes the state and one or more alert handlers.
+
+For example, the previous example using `addDeequCheck` could be rewritten as:
+
+```scala
+import com.coxautodata.waimak.dataflow.spark.dataquality._
+import com.coxautodata.waimak.dataflow.spark.dataquality.AlertImportance._
+import com.coxautodata.waimak.dataflow.spark.dataquality.deequ
+import com.amazon.deequ.checks.{Check, CheckLevel}
+
+val exception = ExceptionQualityAlert(List(Critical))
+flow
+   .addDeequValidation("table1",
+        _.addCheck(
+            Check(CheckLevel.Error, "error_checks")
+              .hasCompleteness("col1", completeness => completeness >= 0.6 && completeness < 0.8, Some("More than 40% of col1 values were null."))
+              .isUnique("col2", Some("col2 was not unique"))
+        ),
+       exception
+    )
+```
+
+**`addDeequValidationWithMetrics`:**
+
+This action allows you to add any state change on the `VerificationRunBuilderWithRepository` object to a label. More than likely, this action will be used to add **Deequ Anomaly checks**.
+
+To use this action, you must have already specified a metrics repository (see next section).
+
+It is defined in the following way:
+```scala
+    /**
+      * Adds Deequ validation which uses a metrics repository (see Deequ docs on metrics repositories for more information)
+      * N.B in order for this to work, you must set a metrics repository using `setDeequMetricsRepository` or `setDeequStorageLayerMetricsRepository`
+      *
+      * @param label             the label to perform the validation for
+      * @param checksWithMetrics the Deequ validation to perform e.g.
+      *                          `_.addAnomalyCheck(RateOfChangeStrategy(maxRateDecrease = Some(0.2)), Completeness("col1")))`
+      * @param alertHandler      the alert handler to use for handling alerts for this check
+      * @param alertHandlers     additional alert handlers to use
+      */
+    def addDeequValidationWithMetrics(label: String
+                                      , checksWithMetrics: VerificationRunBuilderWithRepository => VerificationRunBuilderWithRepository
+                                      , alertHandler: DataQualityAlertHandler,
+                                      alertHandlers: DataQualityAlertHandler*): SparkDataFlow
+```
+
+The action takes a label to add checks on, a function that changes the state and one or more alert handlers.
+
+For example, to add a rate of change check to label `table1` to ensure the completeness of column `col1` does not decrease by more than 20% over subsequent runs you would do the following:
+```scala
+import com.coxautodata.waimak.dataflow.spark.dataquality._
+import com.coxautodata.waimak.dataflow.spark.dataquality.AlertImportance._
+import com.coxautodata.waimak.dataflow.spark.dataquality.deequ
+import com.amazon.deequ.analyzers.Completeness
+import com.amazon.deequ.anomalydetection.RateOfChangeStrategy
+
+val exception = ExceptionQualityAlert()
+flow
+   .addDeequValidationWithMetrics("table1",
+        _.addAnomalyCheck(RateOfChangeStrategy(maxRateDecrease = Some(0.2)), Completeness("col1")),
+      exception
+    )
+```
 
 ### Set Metrics Repository
+Deequ metrics repositories are used to optionally store all successful metrics, and are required if using anomaly checks via the `addDeequValidationWithMetrics` action.
+
+There are two actions for setting a metrics repository:
+* `setDeequStorageLayerMetricsRepository` for setting a metrics repository that uses the Waimak storage layer
+* `setDeequMetricsRepository` for setting a metrics repository that uses any `com.amazon.deequ.repository.MetricsRepository` implementation
+
+**`setDeequStorageLayerMetricsRepository`:**
+
+This action will add a metrics repository to the flow that uses the Waimak storage layer underneath. This approach is recommended as the storage layer will deal with appending data and file compaction.
+
+The action is defined in the following way:
+```scala
+    /** Sets the Deequ metrics repository to use for for Deequ checks using metrics, specified using `addDeequValidationWithMetrics`
+      * The metrics repository will be a [[StorageLayerMetricsRepository]]
+      *
+      * @param storageBasePath the base path to use for the [[StorageLayerMetricsRepository]]
+      * @param appendDateTime  the date time to be used as a key in the metrics repository (defaults to now)
+      */
+    def setDeequStorageLayerMetricsRepository(storageBasePath: String, appendDateTime: ZonedDateTime = ZonedDateTime.now()): SparkDataFlow
+```
+
+It takes a path in which all metrics will be written, and an optional date/time object used as a key for identifying when metrics were produced. **Ensure the provided path is only used to contain metrics for this flow**.
+
+For example, to add a metrics repository using a storage layer at path `/output/metrics/` you would do the following:
+```scala
+import com.coxautodata.waimak.dataflow.spark.dataquality.deequ
+
+flow
+    .setDeequStorageLayerMetricsRepository("/output/metrics/")
+```
+
+**`setDeequMetricsRepository`:**
+
+This action allows you to set any implementation of `com.amazon.deequ.repository.MetricsRepository` as a metrics repository. This function is useful if you need to use an alternative metrics repository provided by Deequ.
+
+The action is defined in the following way:
+```scala
+    /**
+      * Sets the Deequ metrics repository to use for for Deequ checks using metrics, specified using `addDeequValidationWithMetrics`
+      *
+      * @param builder        Deequ metrics repository builder
+      * @param appendDateTime the date time to be used as a key in the metrics repository (defaults to now)
+      */
+    def setDeequMetricsRepository(builder: DeequMetricsRepositoryBuilder, appendDateTime: ZonedDateTime = ZonedDateTime.now()): SparkDataFlow
+```
+
+where `DeequMetricsRepositoryBuilder` is the type alias:
+```scala
+  /**
+    * A type alias used when setting a metrics repository for Deequ through Waimak actions.
+    * Type goes from label to metrics repository.
+    */
+  type DeequMetricsRepositoryBuilder = String => MetricsRepository
+```
+
+The action takes a function that when given a label returns a `MetricsRepository` instance, and an optional date/time object used as a key for identifying when metrics were produced.
+
+For example, to use the Deequ `FileSystemMetricsRepository` for storing metrics as a JSON files separated by labels at a FileSystem path, you would do the following:
+```scala
+import com.coxautodata.waimak.dataflow.spark.dataquality.deequ
+import com.amazon.deequ.repository.fs.FileSystemMetricsRepository
+
+flow
+    .setDeequMetricsRepository(label => new FileSystemMetricsRepository(flow.flowContext.spark, s"/output/metrics/$label.json"))
+```
 
 ## Example
+Putting everything together, 
