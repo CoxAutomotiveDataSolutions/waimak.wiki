@@ -204,9 +204,18 @@ class SimpleDatasetCheck[T](metric: Dataset[_] => Dataset[T]
                             , alert: (Dataset[T], String) => Seq[DataQualityAlert]) extends DatasetCheck[T]
 ```
 # Deequ
-Link to deequ, mention configuration extension for simplified version, mention alerters above, provided dependency
+The Deequ module in Waimak provides a set of actions allowing you to use [Amazon Deequ checks](https://github.com/awslabs/deequ) on labels in Waimak flows. It provides you the full capability of Deequ coupled with the flow layout of Waimak.
+
+There is a simplified configuration-driven Deequ extension providing a subset of pre-configured Deequ checks that can be found on the [Configuration Extensions#Deequ](Configuration-Extensions#deequ) page.
+
+The Deequ actions take alerters to handle alerts, and their configuration is described in the [Alerters](#alerters) section of this page.
+
+Finally, the Deequ dependency in Waimak is marked as provided so you must provide the Deequ dependency when using Deequ in your project.
 
 ## Deequ Actions
+This section explains the Deequ actions available to use within Waimak. It is broken into actions that add checks and actions that specify a metrics repository for Deequ to use.
+
+**This wiki does not explain how to write checks in Deequ therefore you should consult the [Deequ documentation](https://github.com/awslabs/deequ) for how to capture your data quality assertions as Deequ checks.**
 
 ### Add Checks
 
