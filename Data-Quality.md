@@ -160,8 +160,49 @@ trait DataQualityAlertHandler {
 It is also possible to make your custom alerter available to the [Deequ Configuration Extension](Configuration-Extensions#deequ-extension) but this is more involved. You must create a service extending the `DataQualityAlertHandlerService` trait that will be loaded by the [ServiceLoader](https://docs.oracle.com/javase/7/docs/api/java/util/ServiceLoader.html) (i.e. your service must have a constructor with no arguments and be referenced in `META-INF/services/com.coxautodata.waimak.dataflow.spark.dataquality.DataQualityAlertHandlerService`).
 
 ## Generic Actions
-Use deequ, possible to write your own checks as last resort
+As mentioned above, it is possible to use the core data quality features directly but we advice that you use the Deequ module where possible as it offers a large amount of built-in features and a highly optimised execution engine.
 
+To add a data quality check, you would use the `addDataQualityCheck` action (the Deequ actions use this underneath):
+```scala
+    /**
+      * Add a data quality check for the given label
+      *
+      * @param label         the label to perform the check on
+      * @param check         the data quality check to perform
+      * @param alertHandler  the alert handler to use for handling alerts for this check
+      * @param alertHandlers additional alert handlers to use
+      * @tparam CheckType the type of the data quality check
+      */
+    def addDataQualityCheck[CheckType <: DataQualityCheck[CheckType]](label: String
+                                                                      , check: CheckType
+                                                                      , alertHandler: DataQualityAlertHandler
+                                                                      , alertHandlers: DataQualityAlertHandler*): SparkDataFlow
+```
+
+This action takes a type parameter `CheckType` (which is F-bounded with `DataQualityCheck`), a label to check, a check of type `CheckType` to perform, and one or more alerters/alert handlers.
+
+A check of type `CheckType` can be created by extending the following trait:
+```scala
+import com.coxautodata.waimak.dataflow.spark.dataquality
+trait DataQualityCheck[Self <: DataQualityCheck[Self]]
+```
+
+The implementation of this trait is out of the scope of this wiki, and you should see existing examples on how to do this.
+
+There is an existing `DatasetChecks` check that does not use Deequ and will allow you to write a check using any Dataset transformation (this will perform significantly worse than a similar check written using Deequ): 
+```scala
+package com.coxautodata.waimak.dataflow.spark.dataquality
+
+case class DatasetChecks(checks: Seq[DatasetCheck[_]]) extends DataQualityCheck[DatasetChecks]
+
+trait DatasetCheck[T] {
+  def getAlerts(label: String, data: Dataset[_]): Seq[DataQualityAlert]
+}
+
+
+class SimpleDatasetCheck[T](metric: Dataset[_] => Dataset[T]
+                            , alert: (Dataset[T], String) => Seq[DataQualityAlert]) extends DatasetCheck[T]
+```
 # Deequ
 Link to deequ, mention configuration extension for simplified version, mention alerters above, provided
 
