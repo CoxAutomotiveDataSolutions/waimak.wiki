@@ -15,4 +15,4 @@ Page | Description
 [Hadoop Database Connectors](Hadoop-Database-Connectors) | Overview of Hadoop Connection objects used to create Hive/Impala tables
 [Configuration Parameters](Configuration-Parameters) |  Configuration parameters used to globally configure Waimak flows
 [Configuration Extensions](Configuration-Extensions) | Configuration extensions used to enable extra Waimak functionality via configuration parameters such as Data Quality monitoring using Deequ
-[Data Quality](Data-Quality) | Overview and example use of how to monitor and alert on data quality in Waimak flows using Waimak and Deequ
+[Data Quality/Deequ](Data-Quality) | Overview and example use of how to monitor and alert on data quality in Waimak flows using Waimak and Deequ
