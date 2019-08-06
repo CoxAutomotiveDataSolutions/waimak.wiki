@@ -100,7 +100,7 @@ spark.waimak.dataquality.alerters.slack.token=*************
 ```
 
 ### Email alerter
-The email alerter will send an alert one or more email addresses, and takes the following configuration settings:
+The email alerter will send an alert to one or more email addresses, and takes the following configuration settings:
 
 | Parameter                                        | Default | Required | Purpose                                                         |
 |--------------------------------------------------|---------|----------|-----------------------------------------------------------------|
