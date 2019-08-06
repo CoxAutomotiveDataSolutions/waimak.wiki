@@ -160,7 +160,7 @@ trait DataQualityAlertHandler {
 It is also possible to make your custom alerter available to the [Deequ Configuration Extension](Configuration-Extensions#deequ-extension) but this is more involved. You must create a service extending the `DataQualityAlertHandlerService` trait that will be loaded by the [ServiceLoader](https://docs.oracle.com/javase/7/docs/api/java/util/ServiceLoader.html) (i.e. your service must have a constructor with no arguments and be referenced in `META-INF/services/com.coxautodata.waimak.dataflow.spark.dataquality.DataQualityAlertHandlerService`).
 
 ## Generic Actions
-As mentioned above, it is possible to use the core data quality features directly but we advice that you use the Deequ module where possible as it offers a large amount of built-in features and a highly optimised execution engine.
+As mentioned above, it is possible to use the core data quality features directly but we advise that you use the Deequ module where possible as it offers a large amount of built-in features and a highly optimised execution engine.
 
 To add a data quality check, you would use the `addDataQualityCheck` action (the Deequ actions use this underneath):
 ```scala
