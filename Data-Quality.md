@@ -6,11 +6,13 @@ The general data quality functionality is described in [Data Quality Core](#data
 Contents here
 
 # Data Quality Core
-The core of the data quality functionality in Waimak provides a generic way of adding data quality checks onto Waimak labels on a flow, and implementations of alerters that handle alerts when a check fails.
+The core data quality functionality in Waimak provides:
+* implementations of alerters that handle alerts when a check fails
+* a generic way of adding data quality checks onto Waimak labels on a flow
 
-The Alerter functionality is used throughout all data quality functionality in Waimak (e.g. in Deequ) and alerters are constructed in the same way whether you are using Deequ actions or data quality actions.
+The **alerter functionality** is used throughout all data quality functionality in Waimak (e.g. in Deequ) and alerters are constructed in the same way whether you are using Deequ actions or data quality actions.
 
-In the case of data quality checks, you should aim to use the Deequ checks where possible as it requires much less work to implement checks and is highly optimised. It is possible to write data quality checks without using Deequ, and this is briefly shown in the [Generic Actions](#generic-actions) section.
+In the case of * data quality checks, you should aim to use the Deequ checks where possible as it requires much less work to implement checks and is highly optimised. It is possible to write data quality checks without using Deequ, and this is briefly shown in the [Generic Actions](#generic-actions) section.
 
 ## Alerters
 
