@@ -206,7 +206,7 @@ For example, to assert that all values within the column `my_column` are greater
 spark.waimak.dataquality.deequ.labels.label1.genericSQLCheck.warningChecks=my_column > 5
 ```
 ## Metrics storage
-You can also request Deequ to store the metrics (both passing and failing) every time they are run in a Metrics repository. This is useful if you need a historic view of metric thresholds over time.
+You can also request Deequ to store successful metrics every time they are run in a Metrics repository. This is useful if you need a historic view of metric thresholds over time.
 
 To do this, you can set the following parameter:
 ```
