@@ -100,7 +100,7 @@ spark.waimak.dataquality.alerters.slack.token=*************
 ```
 
 ### Email alerter
-The email alerter will send an alert to one or more email addresses, and takes the following configuration settings:
+The email alerter will send an alert to one or more email addresses via an SMTP server, and takes the following configuration settings:
 
 | Parameter                                        | Default | Required | Purpose                                                         |
 |--------------------------------------------------|---------|----------|-----------------------------------------------------------------|
@@ -115,7 +115,7 @@ The email alerter will send an alert to one or more email addresses, and takes t
 | `spark.waimak.dataquality.alerters.email.user`     | None    | No       | Username to use if authentication enabled                       |
 | `spark.waimak.dataquality.alerters.email.pass`     | None    | No       | Password to use if authentication enabled                       |
 
-For example, to configure alerts to go via email at critical level to the email server `smtp.example.com` to `user@example.com` you would configure the following:
+For example, to configure alerts to go via email at critical level to the SMTP email server `smtp.example.com` to `user@example.com` you would configure the following:
 ```
 spark.waimak.dataquality.alerters=email
 spark.waimak.dataquality.alerters.email.alertOn=critical
