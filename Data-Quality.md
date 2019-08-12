@@ -111,16 +111,20 @@ It takes an EmailSettings object and an optional list of alert importances. The 
 /**
   * Email settings used to configure an [[EmailQualityAlert]] for SMTP emails
   *
-  * @param to       (Optional) comma-separated list of 'to' destination addresses
-  * @param cc       (Optional) comma-separated list of 'cc' destination addresses
-  * @param bcc      (Optional) comma-separated list of 'bcc' destination addresses
-  * @param from     (Optional) from address in email message
-  * @param host     (Mandatory) hostname/address of email server
-  * @param port     (Optional) port of email server, default 25
-  * @param auth     (Optional) whether to use authentication to email server, default false
-  * @param starttls (Optional) whether to enable starttls when communicating with email server, default true
-  * @param user     (Optional) username to use if authentication enabled
-  * @param pass     (Optional) password to use if authentication enabled
+  * @param to                (Optional) comma-separated list of 'to' destination addresses
+  * @param cc                (Optional) comma-separated list of 'cc' destination addresses
+  * @param bcc               (Optional) comma-separated list of 'bcc' destination addresses
+  * @param from              (Optional) from address in email message
+  * @param host              (Mandatory) hostname/address of email server
+  * @param port              (Optional) port of email server, default 25
+  * @param auth              (Optional) whether to use authentication to email server, default false
+  * @param starttls          (Optional) whether to enable starttls when communicating with email server, default true
+  * @param ssl               (Optional) whether to force connections only over SSL, default false
+  * @param user              (Optional) username to use if authentication enabled
+  * @param pass              (Optional) password to use if authentication enabled
+  * @param connectionTimeout (Optional) Socket connection timeout in MS, default 1000ms
+  * @param timeout           (Optional) Socket I/O connection timeout in MS, default 1000ms
+  * @param debug             (Optional) Whether to enable debugging on the session object, default true
   */
 case class SMTPEmailSettings(to: List[String] = List.empty,
                          cc: List[String] = List.empty,
