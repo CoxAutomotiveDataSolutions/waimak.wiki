@@ -105,11 +105,11 @@ It is defined in the following way:
 case class EmailQualityAlert(settings: EmailSettings, alertOn: List[AlertImportance] = List.empty) extends DataQualityAlertHandler
 ```
 
-It takes an EmailSettings object and an optional list of alert importances. The EmailSettings is defined in the following way:
+It takes an EmailSettings object and an optional list of alert importances. The EmailSettings is a trait, and there is an implementation for SMTP email servers defined in the following way:
 
 ```scala
 /**
-  * Email settings used to configure an [[EmailQualityAlert]]
+  * Email settings used to configure an [[EmailQualityAlert]] for SMTP emails
   *
   * @param to       (Optional) comma-separated list of 'to' destination addresses
   * @param cc       (Optional) comma-separated list of 'cc' destination addresses
@@ -122,7 +122,7 @@ It takes an EmailSettings object and an optional list of alert importances. The 
   * @param user     (Optional) username to use if authentication enabled
   * @param pass     (Optional) password to use if authentication enabled
   */
-case class EmailSettings(to: List[String] = List.empty,
+case class SMTPEmailSettings(to: List[String] = List.empty,
                          cc: List[String] = List.empty,
                          bcc: List[String] = List.empty,
                          from: Option[String] = None,
@@ -131,7 +131,7 @@ case class EmailSettings(to: List[String] = List.empty,
                          auth: Boolean = false,
                          starttls: Boolean = true,
                          user: Option[String] = None,
-                         pass: Option[String] = None)
+                         pass: Option[String] = None) extends EmailSettings
 ```
 
 For example, to configure an email alerter to alert at critical level only and send alerts to the email server `smtp.example.com` and `user@example.com` you would configure the following:
@@ -139,7 +139,7 @@ For example, to configure an email alerter to alert at critical level only and s
 import com.coxautodata.waimak.dataflow.spark.dataquality._
 import com.coxautodata.waimak.dataflow.spark.dataquality.AlertImportance._
 
-val emailSettings = EmailSettings(to = List("user@example.com"), host = "smtp.example.com")
+val emailSettings = SMTPEmailSettings(to = List("user@example.com"), host = "smtp.example.com")
 val email = EmailQualityAlert( emailSettings, List(Critical))
 ```
 
