@@ -59,7 +59,7 @@ or, to cache labels `table1` and `table2` using `sparkCache`:
 spark.waimak.dataflow.extensions=sparkcache
 spark.waimak.dataflow.extensions.sparkcache.cacheLabels=table1,table2
 ```
-You can mix-and-match sparkcache and cacheasparquet, but if you specify a label to be cached in both ways, it will only do one.
+You can mix-and-match `sparkcache` and `cacheasparquet`, but if you specify a label to be cached in both ways, it will only do one.
 
 # Deequ extension
 The Deequ configuration extension provides a set of convenience configurations for adding data quality monitoring to labels on a Waimak flow using [Deequ actions](data-quality#deequ) underneath. The extension provides only a subset of the functionality available through the [Deequ actions](data-quality#deequ) directly, but abstracts away much of the complexity required when using the Deequ actions.
