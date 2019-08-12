@@ -112,8 +112,11 @@ The email alerter will send an alert to one or more email addresses via an SMTP 
 | `spark.waimak.dataquality.alerters.email.port`     | 25      | No       | Port of email server                                            |
 | `spark.waimak.dataquality.alerters.email.auth`     | False   | No       | Whether to use authentication to email server                   |
 | `spark.waimak.dataquality.alerters.email.starttls` | True    | No       | Whether to enable starttls when communicating with email server |
+| `spark.waimak.dataquality.alerters.email.ssl` | False | No       | Whether to enable ssl when communicating with email server |
 | `spark.waimak.dataquality.alerters.email.user`     | None    | No       | Username to use if authentication enabled                       |
 | `spark.waimak.dataquality.alerters.email.pass`     | None    | No       | Password to use if authentication enabled                       |
+| `spark.waimak.dataquality.alerters.email.debug` | False | No       | Whether to enable debugging on the session object. Useful for debugging email connection issues |
+
 
 For example, to configure alerts to go via email at critical level to the SMTP email server `smtp.example.com` to `user@example.com` you would configure the following:
 ```
