@@ -27,6 +27,7 @@ All of the actions on this page will be present on a `SparkDataFlow` object by d
     + [Debug as Table Action](#debug-as-table-action)
   * [Intercepting Labels](#intercepting-labels)
     + [In-place Transform Action](#in-place-transform-action)
+    + [Spark Cache Action](#spark-cache-action)
     + [Cache as Parquet Action](#cache-as-parquet-action)
   * [Writing Labels](#writing-labels)
     + [Writing Hive Tables](#writing-hive-tables)
@@ -438,6 +439,34 @@ flow.transform("table1")("prunedtable")(_.select("column1"))
 In this case, the resulting Dataset for label `prunedtable` would look like:
 ```scala
 table1Dataset.select("column1").limit(10)
+```
+### Spark Cache Action
+The spark cache actions are used to intercept a label and cache it using Spark's in-built caching mechanism.
+
+There are two spark cache actions, one for caching multiple labels and another for single labels which opens up more configuration options. They are defined as follows:
+
+```scala
+    /**
+      * Cache a single label using Spark's in-built caching mechanism
+      *
+      * @param label        the label to cache
+      * @param partitions   optionally, the number of partitions to partition the dataset by before caching (will invoke a `.repartition` call)
+      * @param storageLevel the `StorageLevel` to use
+      */
+    def sparkCacheSingle(label: String, partitions: Option[Int] = None, storageLevel: StorageLevel = StorageLevel.MEMORY_AND_DISK): SparkDataFlow = {
+      CacheMetadataExtension.addSparkCache(sparkDataFlow, label, partitions, storageLevel)
+    }
+
+    /**
+      * Cache multiple labels using using Spark's in-built caching mechanism
+      *
+      * @param labels - list of labels to cache
+      */
+    def sparkCache(labels: String*): SparkDataFlow = {
+      if (labels.isEmpty) throw new DataFlowException(s"At least one label must be specified for sparkCache")
+
+      labels.foldLeft(sparkDataFlow) { (flow, l) => flow.sparkCacheSingle(l) }
+    }
 ```
 
 ### Cache as Parquet Action
