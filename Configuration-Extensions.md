@@ -1,5 +1,5 @@
-Configuration extensions are additional behaviours that can be configured on a flow by setting Spark configuration values. There are currently two configuration extensions available in Waimak:
-* [`cacheasparquet` extension](#cache-as-parquet-extension) used for caching labels without calling the explicit `cacheAsParquet` action on a label
+Configuration extensions are additional behaviours that can be configured on a flow by setting Spark configuration values. There are currently three configuration extensions available in Waimak:
+* [`cacheasparquet` and `sparkcache` extensions](#cache-extensions) used for caching labels without calling the explicit `cacheAsParquet` or `sparkCache` actions on a label
 * [`deequ` extension](#deequ-extension) used for setting Deequ monitoring an alerts on a label without using the explicit [Deequ actions](data-quality#deequ)
 
 Extensions are enabled by setting the `spark.waimak.dataflow.extensions` property. For example, to enable both the `cacheasparquet` and `deequ` extensions you would set the following:
@@ -11,7 +11,7 @@ Each extension then requires it's own configuration.
 
 ### Contents
 
-- [Cache As Parquet extension](#cache-as-parquet-extension)
+- [Cache extensions](#cache-extensions)
 - [Deequ extension](#deequ-extension)
   * [Overview](#overview)
   * [Alerters](#alerters)
@@ -27,28 +27,39 @@ Each extension then requires it's own configuration.
   * [Metrics storage](#metrics-storage)
   * [Example](#example)
 
-# Cache As Parquet extension
-The `cacheasparquet` extension provides a simple way of requesting Waimak to cache specific or all labels on the flow. Underneath, Waimak will call the `cacheAsParquet` actions explicitly just before a flow is executed.
+# Cache extensions
+The `cacheasparquet` and `sparkcache` extensions provide a simple way of requesting Waimak to cache specific or all labels on the flow. Underneath, Waimak will call the `cacheAsParquet` or `sparkCache` actions explicitly just before a flow is executed.
 
-This extension is useful if you would like to test caching various labels for performance purposes without having to change your flow and recompile.
+These extensions are useful if you would like to test caching various labels for performance purposes without having to change your flow and recompile.
 
-The extension lets you cache specific labels:
+The extensions let you cache specific labels:
 ```
 spark.waimak.dataflow.extensions.cacheasparquet.cacheLabels=table1,table2
+```
+```
+spark.waimak.dataflow.extensions.sparkcache.cacheLabels=table1,table2
 ```
 
 Or cache all labels on the flow (use carefully!):
 ```
 spark.waimak.dataflow.extensions.cacheasparquet.cacheAll=true
 ```
+```
+spark.waimak.dataflow.extensions.sparkcache.cacheAll=true
+```
+By default, a `cacheAsParquet` or a `sparkCache` action will only cache a label if it is used as input to more than one action (see `spark.waimak.dataflow.cacheOnlyReusedLabels` parameter in [Configuration Parameters](Configuration-Parameters#waimak-core)).
 
-By default, a cache-as-Parquet action will only cache a label if it is used as input to more than one action (see `spark.waimak.dataflow.cacheOnlyReusedLabels` parameter in [Configuration Parameters](Configuration-Parameters#waimak-core)).
-
-Putting it all together, to cache labels `table1` and `table2` you would configure the following:
+Putting it all together, to cache labels `table1` and `table2` using `cacheAsParquet` you would configure the following:
 ```
 spark.waimak.dataflow.extensions=cacheasparquet
 spark.waimak.dataflow.extensions.cacheasparquet.cacheLabels=table1,table2
 ```
+or, to cache labels `table1` and `table2` using `sparkCache`:
+```
+spark.waimak.dataflow.extensions=sparkcache
+spark.waimak.dataflow.extensions.sparkcache.cacheLabels=table1,table2
+```
+You can mix-and-match sparkcache and cacheasparquet, but if you specify a label to be cached in both ways, it will only do one.
 
 # Deequ extension
 The Deequ configuration extension provides a set of convenience configurations for adding data quality monitoring to labels on a Waimak flow using [Deequ actions](data-quality#deequ) underneath. The extension provides only a subset of the functionality available through the [Deequ actions](data-quality#deequ) directly, but abstracts away much of the complexity required when using the Deequ actions.
